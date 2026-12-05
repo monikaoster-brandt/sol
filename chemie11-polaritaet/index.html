@@ -58,7 +58,7 @@ main{padding:18px 0 40px}
 .kicker{font-size:15px;color:var(--mut);font-weight:600}
 .box{border-radius:12px;padding:12px 16px;margin:12px 0}
 .box.merke{background:var(--limebg);border:1px solid var(--lime)}
-.box.falle{background:var(--warn);border:1px solid #d9a400}
+.box.falle{background:light-dark(#fdeeee,#3a2224);border:1px solid light-dark(#e8b4b8,#7a3a40);border-left:6px solid #c0392b}.box.falle .h{color:light-dark(#a3242e,#ff9a9a)}
 .box.info{background:light-dark(#eef4fb,#18242f);border:1px solid light-dark(#bcd3ee,#2b4560)}
 .box b.h{display:block;margin-bottom:4px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
@@ -767,28 +767,32 @@ function initS2(){const opts=['H','C','N','O','F','Cl','Br','I','S','Na','K','Mg
  A.onchange=B.onchange=upd;upd()}
 function initS3(){
  /* Simulation Wasserstrahl */
- const draw=()=>{const L=val('liq'),R=val('rod');const def=L==='w'&&R!=='0';const ex=def?44:0;
-  const rc=R==='-'?'var(--dm)':R==='+'?'var(--dp)':'var(--mut)';
-  /* Teilchenebene: Ausschnitt am Strahlrand, Stab rechts */
-  const S=.62,cols=[-46,14],rows=[-50,50];let inner='';
-  if(R!=='0')inner+=`<rect x="66" y="-120" width="60" height="240" fill="${rc}" opacity=".9"/>`+[-80,-40,0,40,80].map(y=>`<text x="84" y="${y+7}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">${R==='-'?'−':'+'}</text>`).join('');
-  if(L==='w'){const base=R==='-'?-90:R==='+'?90:null,rnd=[[35,-150],[160,-20],[-100,45]],jit=[[-30,26,-36],[6,-5,4]];
-   cols.forEach((x,ci)=>rows.forEach((y,ri)=>{const rot=base===null?rnd[ri][ci]:base+jit[ci][ri];const w=window.waterM(0,0,rot);
+ const draw=()=>{const L=val('liq'),R=val('rod');const def=L==='w'&&R!=='0';const ex=def?40:0;
+  const rc=R==='-'?'var(--dm)':R==='+'?'var(--dp)':'#9aa3ad';
+  const BX=285,ZX=112,ZY=190,ZR=100,SY=196;/* Bürette, Lupe links, Stab rechts */
+  const sx=y=>BX+ex*Math.pow((y-92)/208,1.6);/* Strahlverlauf */
+  let inner='';
+  if(L==='w'){const base=R==='-'?-90:R==='+'?90:null,rnd=[40,-140],jit=[-6,6];
+   [-46,46].forEach((y,i)=>{const rot=base===null?rnd[i]:base+jit[i];const w=window.waterM(0,0,rot);w.atoms[0].lp=[];
     const hd=(90+rot)*Math.PI/180,ux=Math.cos(hd),uy=Math.sin(hd);
-    w.atoms[0].lp=[];w.atoms[0].d='-';w.atoms[0].dp=[-ux*30,-uy*30];[1,2].forEach(k=>{const at=w.atoms[k],vx=at.x,vy=at.y,l=Math.hypot(vx,vy);at.d='+';at.dp=[vx/l*22,vy/l*22]});
-    inner+=`<g transform="translate(${x} ${y-6}) scale(${S})">${window.bodyM(w,{d:true})}</g>`}));
-   if(R!=='0')inner+=rows.map(y=>`<line x1="${R==='-'?54:50}" y1="${y-6}" x2="64" y2="${y-6}" stroke="${rc}" stroke-width="2.5" stroke-dasharray="3 3"/>`).join('')}
-  else{const rots=[[20,-35],[-50,15],[70,-65]];cols.forEach((x,ci)=>rows.forEach((y,ri)=>{const r=rots[ri][ci];let pts=[];for(let k=0;k<7;k++)pts.push([(k-3)*9,(k%2?-4:4)]);
-    inner+=`<g transform="translate(${x} ${y}) rotate(${r})"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.6" fill="#6b7278" stroke="currentColor" stroke-width="1"/>`).join('')}</g>`}))}
-  const cap=L==='w'?(R==='0'?['Wasser-Moleküle sind Dipole –','ohne Stab ungeordnet']:R==='-'?['δ+-Enden (H-Atome) zeigen','zum Stab → Anziehung']:['δ−-Enden (O-Atome) zeigen','zum Stab → Anziehung']):['Heptan-Moleküle: keine','Partialladungen → keine Ausrichtung'];
-  $('#simsvg').innerHTML=`<svg viewBox="0 0 470 340" width="100%" role="img" aria-label="Simulation Strahlablenkung mit Teilchenebene"><defs><clipPath id="zc"><circle cx="0" cy="0" r="106"/></clipPath></defs>
-  <rect x="90" y="6" width="22" height="70" rx="3" fill="${L==='w'?'#9fd3ff':'#f3e6a2'}" stroke="currentColor"/><path d="M95 76 L107 76 L101 92 Z" fill="currentColor"/>
-  <path class="stream" d="M101 92 Q ${101+ex*0.3} 190 ${101+ex} 300" fill="none" stroke="${L==='w'?'#3a8fd8':'#c9a400'}" stroke-width="4"/>
-  <rect x="${130}" y="150" width="90" height="16" rx="8" fill="${rc}" transform="rotate(-20 175 158)"/>${R!=='0'?`<text x="175" y="140" text-anchor="middle" class="lb" fill="${rc}">${R==='-'?'− − − −':'+ + + +'}</text>`:''}
-  <rect x="60" y="300" width="90" height="22" rx="4" fill="none" stroke="currentColor"/>
-  <circle cx="${101+ex*0.62}" cy="214" r="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${114+ex*0.62}" y1="210" x2="243" y2="185" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-  <g transform="translate(352,160)" style="color:var(--ink)"><circle r="106" fill="var(--card)"/><g clip-path="url(#zc)">${inner}</g><circle r="106" fill="none" stroke="var(--line)" stroke-width="2.5"/></g>
-  <text x="352" y="286" text-anchor="middle" class="sm">Teilchenebene (Ausschnitt)</text><text x="352" y="306" text-anchor="middle" class="sm" style="font-weight:700">${cap[0]}</text><text x="352" y="324" text-anchor="middle" class="sm" style="font-weight:700">${cap[1]}</text>
+    w.atoms[0].d='-';w.atoms[0].dp=[-ux*34,-uy*34];[1,2].forEach(k=>{const at=w.atoms[k],l=Math.hypot(at.x,at.y);at.d='+';at.dp=[at.x/l*24,at.y/l*24]});
+    const halo=`<circle cx="${w.atoms[0].x}" cy="${w.atoms[0].y}" r="24" fill="var(--dm)" fill-opacity=".18"/>`+[1,2].map(k=>`<circle cx="${w.atoms[k].x.toFixed(1)}" cy="${w.atoms[k].y.toFixed(1)}" r="19" fill="var(--dp)" fill-opacity=".2"/>`).join('');inner+=`<g transform="translate(${base===null?0:base<0?-22:6} ${y}) scale(.64)">${halo}${window.bodyM(w,{d:true})}</g>`});
+   if(R!=='0')inner+=`<g fill="${rc}" stroke="${rc}"><line x1="44" y1="0" x2="80" y2="0" stroke-width="4"/><path d="M90 0 l-14 -9 v18 z"/></g><text x="64" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="${rc}">zum Stab</text>`}
+  else{[[-60,25],[0,-30],[60,15]].forEach(([y,r])=>{let pts=[];for(let k=0;k<7;k++)pts.push([(k-3)*13,(k%2?-6:6)]);
+    inner+=`<g transform="translate(-8 ${y}) rotate(${r})"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#6b7278" stroke="currentColor" stroke-width="1"/>`).join('')}</g>`})}
+  const cap=L==='w'?(R==='0'?['Wasser-Moleküle (Dipole):','ungeordnet']:R==='-'?['δ+-Enden (H-Atome) drehen sich','zum negativ geladenen Stab']:['δ−-Enden (O-Atome) drehen sich','zum positiv geladenen Stab']):['Heptan-Moleküle: keine Partial-','ladungen → keine Ausrichtung'];
+  const py=SY,px=sx(py);
+  $('#simsvg').innerHTML=`<svg viewBox="0 0 470 340" width="100%" role="img" aria-label="Simulation Strahlablenkung mit Teilchenebene"><defs><clipPath id="zc"><circle cx="0" cy="0" r="${ZR}"/></clipPath></defs>
+  <rect x="${BX-11}" y="6" width="22" height="70" rx="3" fill="${L==='w'?'#9fd3ff':'#f3e6a2'}" stroke="currentColor"/><path d="M${BX-6} 76 L${BX+6} 76 L${BX} 92 Z" fill="currentColor"/>
+  <path d="M${BX} 92 ${Array.from({length:21},(_,k)=>{const y=92+k*10.4;return `L${sx(y).toFixed(1)} ${y.toFixed(1)}`}).join(' ')}" fill="none" stroke="${L==='w'?'#3a8fd8':'#c9a400'}" stroke-width="4"/>
+  <rect x="${BX-40}" y="300" width="${80+ex}" height="22" rx="4" fill="none" stroke="currentColor"/>
+  <rect x="${BX+50}" y="${SY-9}" width="110" height="18" rx="9" fill="${rc}"/>${R!=='0'?`<text x="${BX+105}" y="${SY+6}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${R==='-'?'− − − −':'+ + + +'}</text>`:''}
+  <text x="${BX+105}" y="${SY+32}" text-anchor="middle" class="sm">Stab</text><text x="${BX+105}" y="${SY+50}" text-anchor="middle" class="sm">${R==='0'?'(ungeladen)':R==='-'?'(negativ geladen)':'(positiv geladen)'}</text>
+  <circle cx="${px}" cy="${py}" r="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="${px-8}" y1="${py-8}" x2="${ZX+ZR*0.7}" y2="${ZY-ZR*0.7}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><line x1="${px-8}" y1="${py+8}" x2="${ZX+ZR*0.7}" y2="${ZY+ZR*0.7}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <g transform="translate(${ZX},${ZY})" style="color:var(--ink)"><circle r="${ZR}" fill="var(--card)"/><g clip-path="url(#zc)">${inner}</g><circle r="${ZR}" fill="none" stroke="var(--line)" stroke-width="2.5"/></g>
+  <text x="${ZX}" y="24" text-anchor="middle" class="sm" style="font-weight:700">Lupe: Teilchenebene</text>
+  <text x="${ZX}" y="${ZY+ZR+22}" text-anchor="middle" class="sm" style="font-weight:700">${cap[0]}</text><text x="${ZX}" y="${ZY+ZR+40}" text-anchor="middle" class="sm" style="font-weight:700">${cap[1]}</text>
 </svg>`;
   $('#simtxt').innerHTML=L==='h'?(R==='0'?'Der Heptan-Strahl fließt senkrecht nach unten.':'<b>Beobachtung:</b> Der Heptan-Strahl wird <b>nicht</b> abgelenkt. Heptan-Moleküle enthalten nur (nahezu) unpolare C–C- und C–H-Bindungen.'):(R==='0'?'Der Wasserstrahl fließt senkrecht nach unten. Die Wasser-Moleküle sind ungeordnet.':`<b>Beobachtung:</b> Der Wasserstrahl wird zum Stab hin abgelenkt. Im Ausschnitt richten sich die Wasser-Moleküle (Dipole) mit ${R==='-'?'den H-Atomen (δ+)':'dem O-Atom (δ−)'} zum Stab aus. Diese Enden werden vom ${R==='-'?'negativ':'positiv'} geladenen Stab angezogen. Die gleichnamig geladenen Enden zeigen vom Stab weg und sind weiter entfernt – deshalb überwiegt die Anziehung.${R==='+'?' Auch ein positiv geladener Stab zieht den Strahl an – Wasser ist nicht geladen!':''}`)};
  seg('liq',draw);seg('rod',draw);draw();
