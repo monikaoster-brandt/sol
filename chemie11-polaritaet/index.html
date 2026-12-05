@@ -85,11 +85,17 @@ table.t td.n{text-align:right;white-space:nowrap}
 <main><div class="wrap" id="app"></div></main>
 
 <style>
-.task{border-left:5px solid var(--line)}
-.task.done{border-left-color:var(--ok)}
-.task .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+:root{--pf:#B42332;--wa:#21834A}
+.task{--tc:var(--pf);border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-left:6px solid var(--tc);padding-top:0;overflow:hidden}
+.task.w{--tc:var(--wa)}
+.task .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 -20px 12px -20px;padding:8px 20px;background:var(--tc);color:#fff;font-size:16px}
+.task .hd .lab{font-weight:800;letter-spacing:.6px}.task .hd .sep{opacity:.7}.task .hd .stars{color:#fff;letter-spacing:1px}
+.task .hd .ok{margin-left:auto;background:#fff;color:var(--tc);border-radius:999px;padding:1px 10px;font-weight:800;font-size:14px}
+.task.done{border-left-color:var(--tc)}
+h2.grp{background:var(--pf);color:#fff;border-radius:12px;padding:10px 16px;font-size:20px;margin:18px 0 10px}
+h2.grp.w{background:var(--wa)}h2.grp .small{color:#fff;opacity:.9;font-weight:500}
 .badge{font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line)}
-.badge.p{background:var(--grey);color:var(--card)}.badge.w{background:var(--lime);color:#111}
+.badge.p{background:#B42332;color:#fff}.badge.w{background:#21834A;color:#fff}
 .stars{color:#c99700;letter-spacing:1px}
 .q{margin:4px 0 10px}
 .opts{display:grid;gap:8px}
@@ -501,8 +507,8 @@ const KIT=[
  {k:'H2O',f:'H₂O',n:'Wasser-Molekül',c:'O',lig:['H1','H1'],lp:2,arr:'tet',shape:'gewinkelt',ang:'104,5°',ex:'Am Sauerstoff-Atom liegen vier Elektronenpaare: zwei bindende und zwei freie. Sie ordnen sich tetraedrisch an. Da die freien Elektronenpaare „unsichtbar“ sind, ist das Molekül <b>gewinkelt</b>. Die freien Elektronenpaare beanspruchen mehr Platz und drücken die O–H-Bindungen zusammen: <b>104,5°</b> statt 109,5°.'},
  {k:'NH3',f:'NH₃',n:'Ammoniak-Molekül',c:'N',lig:['H1','H1','H1'],lp:1,arr:'tet',shape:'trigonal-pyramidal',ang:'107°',ex:'Am Stickstoff-Atom liegen drei bindende und ein freies Elektronenpaar, tetraedrisch angeordnet. Betrachtet man nur die Atome, ergibt sich eine <b>trigonale Pyramide</b> mit dem N-Atom an der Spitze. Das freie Elektronenpaar drückt die Bindungen etwas zusammen: <b>107°</b>.'},
  {k:'CH4',f:'CH₄',n:'Methan-Molekül',c:'C',lig:['H1','H1','H1','H1'],lp:0,arr:'tet',shape:'tetraedrisch',ang:'109,5°',ex:'Vier bindende Elektronenpaare stoßen sich ab und ordnen sich mit größtmöglichem Abstand an: <b>tetraedrisch</b> mit <b>109,5°</b>.'},
- {k:'CH2O',f:'CH₂O',n:'Methanal-Molekül',c:'C',lig:['O2','H1','H1'],lp:0,arr:'tri',shape:'trigonal-planar',ang:'ca. 120°',ex:'Das C-Atom hat drei Bindungspartner. Die Doppelbindung zählt im EPA-Modell wie <b>ein</b> Elektronenpaar-Bereich. Drei Bereiche ordnen sich in einer Ebene an: <b>trigonal-planar</b> mit <b>ca. 120°</b>.'},
- {k:'CO2',f:'CO₂',n:'Kohlenstoffdioxid-Molekül',c:'C',lig:['O2','O2'],lp:0,arr:'lin',shape:'linear',ang:'180°',ex:'Das C-Atom bildet zwei Doppelbindungen und hat kein freies Elektronenpaar. Zwei Bereiche stoßen sich maximal ab: Das Molekül ist <b>linear</b> mit <b>180°</b>.'}];
+ {k:'CH2O',f:'CH₂O',n:'Methanal-Molekül',c:'C',lig:['O2','H1','H1'],lp:0,arr:'tri',shape:'trigonal-planar',ang:'ca. 120°',ex:'Das C-Atom hat drei Bindungspartner. Im EPA-Modell wird die Doppelbindung wie eine Einfachbindung behandelt. Die drei Bindungen stoßen sich ab und liegen in einer Ebene: <b>trigonal-planar</b> mit <b>ca. 120°</b>.'},
+ {k:'CO2',f:'CO₂',n:'Kohlenstoffdioxid-Molekül',c:'C',lig:['O2','O2'],lp:0,arr:'lin',shape:'linear',ang:'180°',ex:'Das C-Atom bildet zwei Doppelbindungen und hat kein freies Elektronenpaar. Die beiden Doppelbindungen stoßen sich ab und liegen sich genau gegenüber: Das Molekül ist <b>linear</b> mit <b>180°</b>.'}];
 const ARR={lin:{n:'linear',slots:2,ang:'180°'},tri:{n:'trigonal-planar',slots:3,ang:'120°'},tet:{n:'tetraedrisch',slots:4,ang:'109,5°'}};
 const SHAPES=['linear','gewinkelt','trigonal-planar','trigonal-pyramidal','tetraedrisch'],ANGS=['180°','ca. 120°','109,5°','107°','104,5°'];
 const ACOL={H:['#ffffff','#9aa3ad','#222'],C:['#6b7278','#25292d','#fff'],N:['#5b8cff','#1d3fa8','#fff'],O:['#ff6b5e','#b3261e','#fff']};
@@ -512,34 +518,46 @@ const KST={cur:0};
 function kitState(){S.vw=S.vw&&typeof S.vw==='object'&&!Array.isArray(S.vw)?S.vw:{};return S.vw}
 function kitDirs(arr,lp){const t=Math.sqrt(8)/3;if(arr==='tet'&&lp===2)return[[0,.577,.816],[0,.577,-.816],[.816,-.577,0],[-.816,-.577,0]];if(arr==='lin')return[[1,0,0],[-1,0,0]];if(arr==='tri')return[[0,1,0],[-.866,-.5,0],[.866,-.5,0]];
  return[[0,1,0],[t,-1/3,0],[-t/2,-1/3,t*.866],[-t/2,-1/3,-t*.866]]}
-function kitModel(b){/* Domänen: freie EP zuerst (oben), dann Doppelbindungen, dann Einfachbindungen */
+function kitModel(b){/* EPA: freie EP zuerst (oben), dann Doppelbindungen, dann Einfachbindungen; Anordnung ergibt sich aus der Zahl der Bereiche */
  const dom=[];for(let i=0;i<b.lp;i++)dom.push({lp:1});
  b.lig.filter(l=>l[1]==='2').forEach(l=>dom.push({el:l[0],o:2}));b.lig.filter(l=>l[1]!=='2').forEach(l=>dom.push({el:l[0],o:1}));
- let dirs,flat=false;const A=ARR[b.arr];
- if(A&&A.slots===dom.length&&dom.length>1)dirs=kitDirs(b.arr,b.lp);
- else{flat=true;const n=Math.max(dom.length,1);dirs=dom.map((d,i)=>{const a=Math.PI/2+i*2*Math.PI/n;return[Math.cos(a),Math.sin(a),0]})}
- dom.forEach((d,i)=>d.v=dirs[i]);return{dom,flat}}
+ const n=dom.length,arr=n===2?'lin':n===3?'tri':n===4?'tet':'';let dirs,flat=false;
+ if(arr)dirs=kitDirs(arr,b.lp);else{flat=true;dirs=dom.map((d,i)=>{const a=Math.PI/2+i*2*Math.PI/Math.max(n,1);return[Math.cos(a),Math.sin(a),0]})}
+ dom.forEach((d,i)=>d.v=dirs[i]);return{dom,flat,n}}
 function kitSVG(b,yaw,pitch){const r=kitInner(b,yaw,pitch);return `<svg id="ksvg" viewBox="0 0 320 300" role="img" aria-label="drehbares Molekülmodell" style="width:100%;max-width:360px;display:block;margin:auto;touch-action:none;cursor:grab">${r.inner}</svg><p class="small" id="kmsg" style="text-align:center;margin:4px 0 0">${r.msg}</p>`}
-function kitInner(b,yaw,pitch){const W=320,H=300,cx=W/2,cy=H/2+6,L=92;const{dom,flat}=kitModel(b);
- const cy_=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
- const rot=v=>{let[x,y,z]=v;let x1=x*cy_+z*sy,z1=-x*sy+z*cy_;let y2=y*cp-z1*sp,z2=y*sp+z1*cp;return[x1,y2,z2]};
- const P=v=>{const r=flat?v:rot(v);const s=420/(420+r[2]*L);return{x:cx+r[0]*L*s,y:cy-r[1]*L*s,z:r[2],s}};
- const it=[];const C=P([0,0,0]);const el=b.c;
- dom.forEach(d=>{const p=P(d.v);if(d.lp){const pr=P(d.v.map(x=>x*.62));const dx=pr.x-C.x,dy=pr.y-C.y,len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI;
-   const rx=Math.max(16,len*.62+10),ry=15*pr.s;const mx=C.x+dx*.72,my=C.y+dy*.72;
-   it.push({z:pr.z,s:`<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${a.toFixed(1)})"><ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(255,196,0,.38)" stroke="#d99a00" stroke-width="1.2"/><circle cx="${(rx*.25).toFixed(1)}" cy="-4.5" r="3.2" fill="#7a5600"/><circle cx="${(rx*.25).toFixed(1)}" cy="4.5" r="3.2" fill="#7a5600"/></g>`});return}
-  const dx=p.x-C.x,dy=p.y-C.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;let bs='';
-  const ln=(o)=>`<line x1="${(C.x+nx*o).toFixed(1)}" y1="${(C.y+ny*o).toFixed(1)}" x2="${(p.x+nx*o).toFixed(1)}" y2="${(p.y+ny*o).toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
-  bs=d.o===2?ln(-5)+ln(5):ln(0);it.push({z:Math.max(p.z,0)+.001,s:bs});
-  const r=ARAD[d.el]*p.s;it.push({z:p.z,s:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#kg${d.el})" stroke="${ACOL[d.el][1]}" stroke-width="1"/><text x="${p.x.toFixed(1)}" y="${(p.y+5.5*p.s).toFixed(1)}" text-anchor="middle" font-size="${(15*p.s).toFixed(1)}" font-weight="700" fill="${ACOL[d.el][2]}">${d.el}</text>`})});
- if(el)it.push({z:0,s:`<circle cx="${C.x}" cy="${C.y}" r="${ARAD[el]}" fill="url(#kg${el})" stroke="${ACOL[el][1]}" stroke-width="1"/><text x="${C.x}" y="${C.y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${ACOL[el][2]}">${el}</text>`});
+function kitShade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=f<0?0:255,k=Math.abs(f);r=Math.round(r+(m-r)*k);g=Math.round(g+(m-g)*k);b=Math.round(b+(m-b)*k);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function kitInner(b,yaw,pitch){const W=320,H=300,cx=W/2,cy=H/2-4,L=96,F=330;const{dom,flat,n}=kitModel(b);
+ const c1=Math.cos(yaw),s1=Math.sin(yaw),c2=Math.cos(pitch),s2=Math.sin(pitch);
+ const rot=v=>{const[x,y,z]=v;const x1=x*c1+z*s1,z1=-x*s1+z*c1;return[x1,y*c2-z1*s2,y*s2+z1*c2]};
+ const P=v=>{const r=flat?v:rot(v);const s=F/(F+r[2]*L);return{x:cx+r[0]*L*s,y:cy-r[1]*L*s,z:r[2],s}};
+ const it=[],defs=[];let gid=0;const C=P([0,0,0]),el=b.c;
+ const fog=z=>Math.max(0,Math.min(.35,z*.22+.08));/* hintere Teile etwas dunkler */
+ const tube=(x1,y1,x2,y2,w1,w2,z)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,id='kb'+(gid++);
+  defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${(x1+nx*w1).toFixed(1)}" y1="${(y1+ny*w1).toFixed(1)}" x2="${(x1-nx*w1).toFixed(1)}" y2="${(y1-ny*w1).toFixed(1)}"><stop offset="0" stop-color="#3c4146"/><stop offset=".35" stop-color="#d9dde1"/><stop offset=".6" stop-color="#8d949b"/><stop offset="1" stop-color="#2b2f33"/></linearGradient>`);
+  return `<path d="M${(x1+nx*w1).toFixed(1)} ${(y1+ny*w1).toFixed(1)}L${(x2+nx*w2).toFixed(1)} ${(y2+ny*w2).toFixed(1)}L${(x2-nx*w2).toFixed(1)} ${(y2-ny*w2).toFixed(1)}L${(x1-nx*w1).toFixed(1)} ${(y1-ny*w1).toFixed(1)}Z" fill="url(#${id})"/><path d="M${(x1+nx*w1).toFixed(1)} ${(y1+ny*w1).toFixed(1)}L${(x2+nx*w2).toFixed(1)} ${(y2+ny*w2).toFixed(1)}L${(x2-nx*w2).toFixed(1)} ${(y2-ny*w2).toFixed(1)}L${(x1-nx*w1).toFixed(1)} ${(y1-ny*w1).toFixed(1)}Z" fill="#000" opacity="${fog(z).toFixed(2)}"/>`};
+ const ball=(x,y,r,e,z)=>{const id='ka'+(gid++),col=ACOL[e][0];
+  defs.push(`<radialGradient id="${id}" cx="36%" cy="30%" r="72%" fx="32%" fy="26%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="${kitShade(col,e==='H'?-.02:.35)}"/><stop offset=".62" stop-color="${e==='H'?'#dfe3e7':col}"/><stop offset="1" stop-color="${kitShade(e==='H'?'#9aa3ad':col,-.55)}"/></radialGradient>`);
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${id})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#000" opacity="${fog(z).toFixed(2)}"/><text x="${x.toFixed(1)}" y="${(y+r*.36).toFixed(1)}" text-anchor="middle" font-size="${(r*.95).toFixed(1)}" font-weight="800" fill="${ACOL[e][2]}" opacity=".9">${e}</text>`};
+ /* Schatten auf dem „Boden“ */
+ let minY=0;dom.forEach(d=>{const r=flat?d.v:rot(d.v);if(r[1]<minY)minY=r[1]});
+ if(el)it.push({z:9,s:`<ellipse cx="${cx}" cy="${(cy+L*1.12).toFixed(1)}" rx="${(L*(flat?.9:1.05)).toFixed(1)}" ry="${(L*.16).toFixed(1)}" fill="#000" opacity=".16" filter="url(#kblur)"/>`});
+ dom.forEach(d=>{const p=P(d.v);
+  if(d.lp){const pr=P(d.v.map(x=>x*.7));const dx=pr.x-C.x,dy=pr.y-C.y,len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI;
+   const rx=Math.max(17,len*.62+12),ry=17*pr.s,mx=C.x+dx*.86,my=C.y+dy*.86,id='kl'+(gid++);
+   defs.push(`<radialGradient id="${id}" cx="65%" cy="40%" r="70%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd23f" stop-opacity=".6"/><stop offset="1" stop-color="#d99a00" stop-opacity=".55"/></radialGradient>`);
+   it.push({z:Math.max(pr.z,0)+.002,s:`<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${a.toFixed(1)})"><ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${id})" stroke="#c48a00" stroke-width="1"/><circle cx="${(rx*.28).toFixed(1)}" cy="-5" r="3.4" fill="#6b4b00"/><circle cx="${(rx*.28).toFixed(1)}" cy="5" r="3.4" fill="#6b4b00"/></g>`});return}
+  const dx=p.x-C.x,dy=p.y-C.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,zb=Math.max(p.z,0)+.001;
+  const w1=7*C.s,w2=7*p.s;
+  if(d.o===2){const o=7.5;it.push({z:zb,s:tube(C.x+nx*o,C.y+ny*o,p.x+nx*o,p.y+ny*o,w1*.62,w2*.62,p.z/2)+tube(C.x-nx*o,C.y-ny*o,p.x-nx*o,p.y-ny*o,w1*.62,w2*.62,p.z/2)})}
+  else it.push({z:zb,s:tube(C.x,C.y,p.x,p.y,w1,w2,p.z/2)});
+  it.push({z:p.z,s:ball(p.x,p.y,ARAD[d.el]*1.15*p.s,d.el,p.z)})});
+ if(el)it.push({z:0,s:ball(C.x,C.y,ARAD[el]*1.15*C.s,el,0)});
  it.sort((a,b)=>b.z-a.z);
- const defs=Object.keys(ACOL).map(e=>`<radialGradient id="kg${e}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${ACOL[e][0]}"/><stop offset=".55" stop-color="${ACOL[e][0]}"/><stop offset="1" stop-color="${ACOL[e][1]}"/></radialGradient>`).join('');
- const msg=!el?'Wählen Sie zuerst ein Zentralatom.':flat?(b.arr&&ARR[b.arr].slots!==dom.length?`Die Anordnung „${ARR[b.arr].n}“ hat Platz für ${ARR[b.arr].slots} Bereiche – an Ihrem Zentralatom sind es ${dom.length}.`:'Noch keine räumliche Anordnung gewählt (Schritt 4).'):'Ziehen Sie das Modell, um es zu drehen.';
- return{inner:`<defs>${defs}</defs>${it.map(x=>x.s).join('')}`,msg}}
+ const msg=!el?'Wählen Sie zuerst ein Zentralatom.':n<2?'Fügen Sie Bindungspartner hinzu.':n>4?'So viele Elektronenpaare passen nicht um das Zentralatom.':'Ziehen Sie das Modell, um es zu drehen.';
+ return{inner:`<defs><filter id="kblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>${defs.join('')}</defs>${it.map(x=>x.s).join('')}`,msg}}
 function kit(){const box=$('#vw');if(!box)return;const st=kitState();
  const tg=()=>KIT[KST.cur];
- if(!KST.b||KST.k!==tg().k){KST.k=tg().k;KST.b={c:'',lig:[],lp:0,arr:'',shape:'',ang:''};KST.yaw=.35;KST.pitch=.22;KST.drag=false;KST.user=false}
+ if(!KST.b||KST.k!==tg().k){KST.k=tg().k;KST.b={c:'',lig:[],lp:0,shape:'',ang:''};KST.yaw=.35;KST.pitch=.22;KST.drag=false;KST.user=false}
  const b=KST.b,T=tg();
  const seg=(name,opts,val,lab)=>`<div class="seg" data-f="${name}">${opts.map(o=>`<button aria-pressed="${val===o[0]}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
  box.innerHTML=`<div class="kit-tabs">${KIT.map((m,i)=>`<button class="kt${i===KST.cur?' on':''}" data-i="${i}">${st[m.k]?'✓ ':''}${m.f}</button>`).join('')}</div>
@@ -549,8 +567,7 @@ function kit(){const box=$('#vw');if(!box)return;const st=kitState();
   <div class="kst"><b>2 Bindungspartner</b><div class="seg" data-f="add">${Object.entries(LIGTXT).map(([v,t])=>`<button data-v="${v}">+ ${t}</button>`).join('')}</div>
    <div class="kit-lig">${b.lig.length?b.lig.map((l,i)=>`<span class="chip">${LIGTXT[l]}<button data-del="${i}" aria-label="entfernen">✕</button></span>`).join(''):'<span class="small">noch keine</span>'}</div></div>
   <div class="kst"><b>3 Freie Elektronenpaare am Zentralatom</b><div class="row" style="align-items:center;margin:4px 0"><button class="btn ghost" data-lp="-1" aria-label="weniger">−</button><b style="font-size:22px;min-width:28px;text-align:center">${b.lp}</b><button class="btn ghost" data-lp="1" aria-label="mehr">+</button></div></div>
-  <div class="kst"><b>4 Anordnung aller Elektronenpaar-Bereiche</b><span class="small" style="display:block">Jede Bindung (auch eine Doppelbindung) und jedes freie Elektronenpaar zählt als ein Bereich.</span>${seg('arr',[['lin','linear'],['tri','trigonal-planar'],['tet','tetraedrisch']],b.arr)}</div>
-  <div class="kst"><b>5 Molekülgestalt und Bindungswinkel</b><div class="row" style="margin-top:4px"><select data-f="shape" aria-label="Molekülgestalt"><option value="">Gestalt …</option>${SHAPES.map(s=>`<option${b.shape===s?' selected':''}>${s}</option>`).join('')}</select><select data-f="ang" aria-label="Bindungswinkel"><option value="">Winkel …</option>${ANGS.map(s=>`<option${b.ang===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="kst"><b>4 Molekülgestalt und Bindungswinkel</b><span class="small" style="display:block">Drehen Sie das Modell: Die Elektronenpaare stoßen sich ab und ordnen sich mit größtmöglichem Abstand an.</span><div class="row" style="margin-top:4px"><select data-f="shape" aria-label="Molekülgestalt"><option value="">Gestalt …</option>${SHAPES.map(s=>`<option${b.shape===s?' selected':''}>${s}</option>`).join('')}</select><select data-f="ang" aria-label="Bindungswinkel"><option value="">Winkel …</option>${ANGS.map(s=>`<option${b.ang===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
   <div class="row"><button class="btn lime" id="kchk">Prüfen</button><button class="btn ghost" id="kreset">Neu beginnen</button></div><div id="kfb" class="small" style="margin-top:8px"></div>
  </div><div class="kit-model" id="kmod">${kitSVG(b,KST.yaw,KST.pitch)}</div></div>`;
  const rerender=()=>kit();
@@ -570,9 +587,8 @@ function kit(){const box=$('#vw');if(!box)return;const st=kitState();
    if(b.lig.filter(l=>l[0]==='H').length!==nH||b.lig.filter(l=>l[0]==='O').length!==nO)return fb('bad',`Prüfen Sie die Anzahl der Bindungspartner: Die Formel ${T.f} zeigt, welche Atome und wie viele am Zentralatom hängen.`);
    return fb('bad','Die Atome stimmen, aber die Bindungsart nicht. Ein O-Atom braucht zwei Bindungen, um die Edelgaskonfiguration zu erreichen. Hat es nur einen Bindungspartner, bildet es eine Doppelbindung.')}
   if(b.lp!==T.lp)return fb('bad',`Zählen Sie die Elektronen am Zentralatom: Jede Einfachbindung zählt 2, eine Doppelbindung 4, jedes freie Elektronenpaar 2. Ihr ${b.c}-Atom hat ${e} Elektronen – für die Edelgaskonfiguration braucht es 8 (Oktettregel).`);
-  if(b.arr!==T.arr)return fb('bad',`Die Elektronenpaar-Bereiche stoßen sich ab und ordnen sich mit größtmöglichem Abstand an. Ihr Zentralatom hat ${T.lig.length+T.lp} Bereiche. Welche Anordnung passt dazu?`);
   if(b.shape!==T.shape)return fb('bad',b.shape?'Für die Molekülgestalt betrachtet man nur die Lage der <b>Atome</b>. Die freien Elektronenpaare bestimmen die Anordnung, sind aber selbst „unsichtbar“. Schauen Sie sich das Modell ohne die gelben Keulen an.':'Wählen Sie die Molekülgestalt.');
-  if(b.ang!==T.ang)return fb('bad',b.ang?(T.lp?'Freie Elektronenpaare beanspruchen mehr Platz als bindende und drücken die Bindungen etwas zusammen. Der Winkel ist deshalb etwas kleiner als der ideale Winkel der Anordnung.':'Ohne freie Elektronenpaare entspricht der Bindungswinkel dem idealen Winkel der Anordnung.'):'Wählen Sie den Bindungswinkel.');
+  if(b.ang!==T.ang)return fb('bad',b.ang?(T.lp?'Freie Elektronenpaare beanspruchen mehr Platz als bindende und drücken die Bindungen etwas zusammen. Der Winkel ist deshalb etwas kleiner als der Tetraederwinkel von 109,5°.':'Ohne freie Elektronenpaare stoßen sich nur die Bindungen ab. Schauen Sie, wie die Atome im gedrehten Modell zueinander liegen.'):'Wählen Sie den Bindungswinkel.');
   st[T.k]=true;save();const nxt=KIT.findIndex(m=>!st[m.k]);
   fb('ok',`Richtig gebaut! ${T.ex}`+(nxt>=0?` <button class="btn ghost" id="knext" style="margin-top:6px">Weiter mit ${KIT[nxt].f}</button>`:' <b>Alle fünf Moleküle geschafft – Sie sind startklar!</b>'));
   $$('.kt',box)[KST.cur].textContent='✓ '+T.f;const kn=$('#knext');if(kn)kn.onclick=()=>{KST.cur=nxt;rerender()}};
@@ -598,8 +614,8 @@ function stepView(s){const P=s.tasks.filter(isP),W=s.tasks.filter(isW);let n=0;c
  return head+phn+`<section class="ph" data-p="0"><div id="inp0"></div>${nxt(1,'Weiter zum Wissen')}</section>
  <section class="ph" data-p="1"><div id="inp1"></div>${nxt(2,'Weiter zu den Aufgaben')}</section>
  <section class="ph" data-p="2"><p class="small">Wortspeicher: <a href="#" data-do="glos">öffnen</a> · EN-Werte: <a href="#" data-do="en">EN-Tabelle</a></p>
-  <h2 class="grp">Pflichtaufgaben <span class="small">★ Grundlagen · ★★ Anwenden – reichen zum Bestehen</span></h2>${P.map(t=>taskHTML(t,s,num(t))).join('')}
-  ${W.length?`<h2 class="grp">Wahlaufgaben <span class="small">★★★ Vertiefung – für höhere Notenpunkte</span></h2>${W.map(t=>taskHTML(t,s,num(t))).join('')}`:''}${nxt(3,'Weiter zum Exit-Ticket')}</section>
+  <h2 class="grp p">Pflichtaufgaben <span class="small">★ Grundlagen · ★★ Anwenden – reichen zum Bestehen</span></h2>${P.map(t=>taskHTML(t,s,num(t))).join('')}
+  ${W.length?`<h2 class="grp w">Wahlaufgaben <span class="small">★★★ Vertiefung – für höhere Notenpunkte</span></h2>${W.map(t=>taskHTML(t,s,num(t))).join('')}`:''}${nxt(3,'Weiter zum Exit-Ticket')}</section>
  <section class="ph" data-p="3"><div class="card" id="exit"><div class="kicker">Exit-Ticket</div><h2>Drei kurze Fragen zum Abschluss</h2><div id="exq"></div></div>
  <div class="row" style="justify-content:space-between">${s.nr>1?`<a class="btn ghost" href="#s${s.nr-1}">← Lernschritt ${s.nr-1}</a>`:'<span></span>'}${s.nr<5?`<a class="btn lime" href="#s${s.nr+1}">Lernschritt ${s.nr+1} →</a>`:'<a class="btn lime" href="#nachweis">Zum Lernnachweis →</a>'}</div></section>`}
 function phaseSetup(s){const tmp=document.createElement('div');tmp.innerHTML=s.input();const kids=[...tmp.children];$('#inp0').append(kids[0]);kids.slice(1).forEach(k=>$('#inp1').append(k));
@@ -608,10 +624,10 @@ function phaseSetup(s){const tmp=document.createElement('div');tmp.innerHTML=s.i
  $$('.gph').forEach(b=>b.onclick=()=>{show(+b.dataset.to);$('.phnav').scrollIntoView({block:'start',behavior:'smooth'})});
  show(0);phaseCount(s)}
 function phaseCount(s){const el=$('#pc2');if(!el)return;const P=s.tasks.filter(isP);el.textContent=` ${P.filter(t=>S.t[t.id]&&S.t[t.id].done).length}/${P.length}`;const e3=$('#pc3');if(e3)e3.textContent=S.ex[s.id]!=null?` ${S.ex[s.id]}/3`:''}
-function taskHTML(t,s,i){const st=S.t[t.id]||{};return `<div class="card task ${st.done?'done':''}" id="T${t.id}" data-id="${t.id}"><div class="hd"><b>Aufgabe ${s.nr}.${i}</b><span class="badge ${t.lv<3?'p':'w'}"><span class="stars">${stars(t.lv)}</span> ${t.lv<3?'Pflicht':'Wahl'}</span>${st.done?'<span class="badge" style="background:var(--ok);color:#fff">erledigt</span>':''}</div><div class="q">${t.q}</div><div class="body"></div></div>`}
+function taskHTML(t,s,i){const st=S.t[t.id]||{};return `<div class="card task ${t.lv<3?'p':'w'} ${st.done?'done':''}" id="T${t.id}" data-id="${t.id}"><div class="hd"><span class="lab">${t.lv<3?'PFLICHT':'WAHL'}</span><span class="sep">|</span><b>Aufgabe ${s.nr}.${i}</b><span class="stars">${stars(t.lv)}</span>${st.done?'<span class="ok">✓ erledigt</span>':''}</div><div class="q">${t.q}</div><div class="body"></div></div>`}
 
 /* ---------- Aufgabentypen ---------- */
-function rec(t,ok){const st=S.t[t.id]=S.t[t.id]||{tries:0};st.done=true;if(st.first==null)st.first=ok;save();const c=$('#T'+t.id);c.classList.add('done');nav(location.hash.slice(1));const cs=STEPS.find(x=>x.id===location.hash.slice(1));if(cs)phaseCount(cs)}
+function rec(t,ok){const st=S.t[t.id]=S.t[t.id]||{tries:0};st.done=true;if(st.first==null)st.first=ok;save();const c=$('#T'+t.id);c.classList.add('done');{const hd=c.querySelector('.hd');if(hd&&!hd.querySelector('.ok'))hd.insertAdjacentHTML('beforeend','<span class="ok">✓ erledigt</span>')}nav(location.hash.slice(1));const cs=STEPS.find(x=>x.id===location.hash.slice(1));if(cs)phaseCount(cs)}
 function fbBox(){return `<div class="fb"></div>`}
 function setFb(el,cls,html){el.className='fb show '+cls;el.innerHTML=html}
 function renderTask(t){const c=$('#T'+t.id),b=$('.body',c);const st=S.t[t.id]||{};
