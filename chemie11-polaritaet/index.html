@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOL Chemie · Polarität &amp; ZMW</title>
 <style>
@@ -146,6 +146,27 @@ ul.goals{margin:4px 0 0;padding-left:20px}ul.goals li{margin:3px 0}
 .path a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
 .path a b{display:block;font-size:18px}.path a span{font-size:14px;color:var(--mut)}
 .path a.fin{border-color:var(--ok)}
+.kit-tabs{display:flex;flex-wrap:wrap;gap:6px}.kit-tabs .kt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.kit-tabs .kt.on{background:var(--grey);color:var(--card);border-color:var(--grey)}
+.kit-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.kit-grid{grid-template-columns:1fr}.kit-model{order:-1;position:relative;top:auto}.kit-model svg{max-width:250px!important}}
+.kst{border-left:4px solid var(--lime);padding:4px 0 4px 10px;margin:0 0 12px}.kst .seg{margin-top:4px}
+.kit-lig{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:15px}
+.chip button{border:0;background:var(--line);border-radius:50%;width:26px;height:26px;cursor:pointer}
+.kit-model{background:radial-gradient(circle at 50% 40%,light-dark(#ffffff,#2a3036),light-dark(#eef1ea,#181b1f));border:1px solid var(--line);border-radius:14px;padding:8px;position:sticky;top:120px}
+.kst select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.lp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px;counter-reset:st}
+.lp a{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;border-radius:18px;padding:16px;min-height:150px;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 62%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.lp a:hover{transform:translateY(-3px);box-shadow:0 10px 22px color-mix(in srgb,var(--c) 40%,transparent)}
+.lp a::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.09)}
+.lp .top{display:flex;align-items:center;gap:10px}.lp .num{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-weight:800;font-size:20px}
+.lp .ico{margin-left:auto;font-weight:800;font-size:16px;letter-spacing:.5px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}.lp b{font-size:18px;line-height:1.25}
+.lp .ring{flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center}
+.lp .ring span{width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--c) 80%,#000);display:grid;place-items:center;font-size:13px;font-weight:700}
+.lp .bot{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13.5px;line-height:1.35}
+.lp .fin{position:absolute;top:10px;right:10px;background:#fff;color:var(--c);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;z-index:1}
+.lp a.ln{--c:#4b5563}
+
 footer{font-size:13px;color:var(--mut);text-align:center;padding:20px 0 40px}
 </style>
 
@@ -157,7 +178,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;padding:20px 0 40px}
 /* ---------- Speicher ---------- */
 const KEY='sol-chem11-polar-zmw-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;
+S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -443,7 +464,7 @@ window.STEPS=STEPS;
 <script>
 {
 const STEPS=window.STEPS;const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;
+const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -471,10 +492,100 @@ function start(){return `
 <p><span class="badge p">★ Pflicht</span> Grundlagen &nbsp; <span class="badge p">★★ Pflicht</span> Anwenden &nbsp; <span class="badge w">★★★ Wahl</span> Vertiefung</p>
 <p>Die Pflichtaufgaben reichen zum Bestehen. Die Wahlaufgaben (★★★) brauchen Sie für höhere Notenpunkte. Am Ende jedes Lernschritts steht ein kurzes <b>Exit-Ticket</b>.</p>
 <p>Bei Auswahlaufgaben erhalten Sie nach einem Fehler einen Tipp und eine zweite Chance. Bei Erklär-Aufgaben schreiben Sie zuerst selbst und vergleichen dann mit dem <b>Erwartungshorizont</b>. Gestufte Hilfen, Satzbausteine und der Wortspeicher stehen direkt bei den Aufgaben.</p>
-<p>Ihr Fortschritt wird nur auf diesem Gerät gespeichert; Sie geben hier keinen Namen ein. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> und laden ihn in mebis hoch.</p></div>
-<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" placeholder="z. B. 11S4" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 200px">Zweig<br><select id="zw" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"><option value="">bitte wählen</option><option value="S"${S.zw==='S'?' selected':''}>Sozialwesen (S)</option><option value="U"${S.zw==='U'?' selected':''}>Gesundheit (U)</option><option value="T"${S.zw==='T'?' selected':''}>Technik (T)</option></select></label></div><p class="small">Der Zweig bestimmt, welche Aufgaben Sie sehen: Die Technikklassen haben laut Lehrplan eine zusätzliche Pflichtaufgabe.</p></div>
-<div class="card"><h2>Vorwissen-Check: Raumformeln (EPA-Modell)</h2><p class="small">Sie brauchen die Molekülgestalt aus dem EPA-Modell. Prüfen Sie kurz, ob Sie sie noch wissen (zählt nicht für den Lernnachweis).</p><div id="vw"></div></div>
-<div class="card"><h2>Ihr Lernpfad</h2><div class="path">${STEPS.map(s=>{const P=s.tasks.filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length;return `<a href="#${s.id}" class="${d===P.length?'fin':''}"><b>${s.nr} ${s.title}</b><span>${d} von ${P.length} Pflichtaufgaben${S.ex[s.id]!=null?` · Exit-Ticket ${S.ex[s.id]}/3`:''}</span></a>`}).join('')}</div></div>`}
+${window.MEBIS_ZW?'<p>Ihr Fortschritt wird in mebis gespeichert: Sie können am Schul-PC beginnen und am Handy weiterarbeiten. Ihre Lehrkraft sieht in mebis, wie viele Pflichtaufgaben Sie erledigt haben. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> mit Ihren Antworten und geben ihn in mebis ab.</p>':'<p>Ihr Fortschritt wird nur auf diesem Gerät gespeichert; Sie geben hier keinen Namen ein. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> und laden ihn in mebis hoch.</p>'}</div>
+${window.MEBIS_ZW?'</div>':`<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" placeholder="z. B. 11S4" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 200px">Zweig<br><select id="zw" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"><option value="">bitte wählen</option><option value="S"${S.zw==='S'?' selected':''}>Sozialwesen (S)</option><option value="U"${S.zw==='U'?' selected':''}>Gesundheit (U)</option><option value="T"${S.zw==='T'?' selected':''}>Technik (T)</option></select></label></div><p class="small">Der Zweig bestimmt, welche Aufgaben Sie sehen: Die Technikklassen haben laut Lehrplan eine zusätzliche Pflichtaufgabe.</p></div>`}
+<div class="card"><h2>Vorwissen-Check: Molekülbaukasten (EPA-Modell)</h2><p class="small">Für diese Einheit brauchen Sie die räumliche Gestalt von Molekülen aus dem EPA-Modell (Elektronenpaarabstoßungsmodell). Bauen Sie die Moleküle Schritt für Schritt und drehen Sie das Modell, um die Geometrie zu erkennen. Der Check zählt nicht für den Lernnachweis.</p><div id="vw"></div></div>
+<div class="card"><h2>Ihr Lernpfad</h2><p class="small" style="margin:0">Arbeiten Sie die Lernschritte der Reihe nach durch. Der Ring zeigt, wie viele Pflichtaufgaben Sie schon erledigt haben.</p><div class="lp">${STEPS.map((s,i)=>{const P=s.tasks.filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length,pc=Math.round(100*d/P.length),fin=d===P.length&&S.ex[s.id]!=null;const C=['#6a3fd1','#1565c0','#00796b','#c75000','#c2185b'][i%5],I=['EN','ΔEN','δ⁺ δ⁻','H···O','°C'][i%5];return `<a href="#${s.id}" style="--c:${C}">${fin?'<span class="fin">✓ geschafft</span>':''}<div class="top"><span class="num">${s.nr}</span>${fin?'':`<span class="ico" aria-hidden="true">${I}</span>`}</div><b>${s.title}</b><div class="bot"><span class="ring" style="--p:${pc}"><span>${pc}%</span></span><span>${d} von ${P.length} Pflichtaufgaben<br>Exit-Ticket: ${S.ex[s.id]!=null?S.ex[s.id]+'/3':'offen'}</span></div></a>`}).join('')}<a href="#nachweis" class="ln"><div class="top"><span class="num">✓</span></div><b>Lernnachweis</b><div class="bot"><span>Zum Schluss: Ergebnis zusammenstellen und in mebis abgeben</span></div></a></div></div>`}
+/* ---------- Molekülbaukasten (Vorwissen-Check EPA-Modell) ---------- */
+const KIT=[
+ {k:'H2O',f:'H₂O',n:'Wasser-Molekül',c:'O',lig:['H1','H1'],lp:2,arr:'tet',shape:'gewinkelt',ang:'104,5°',ex:'Am Sauerstoff-Atom liegen vier Elektronenpaare: zwei bindende und zwei freie. Sie ordnen sich tetraedrisch an. Da die freien Elektronenpaare „unsichtbar“ sind, ist das Molekül <b>gewinkelt</b>. Die freien Elektronenpaare beanspruchen mehr Platz und drücken die O–H-Bindungen zusammen: <b>104,5°</b> statt 109,5°.'},
+ {k:'NH3',f:'NH₃',n:'Ammoniak-Molekül',c:'N',lig:['H1','H1','H1'],lp:1,arr:'tet',shape:'trigonal-pyramidal',ang:'107°',ex:'Am Stickstoff-Atom liegen drei bindende und ein freies Elektronenpaar, tetraedrisch angeordnet. Betrachtet man nur die Atome, ergibt sich eine <b>trigonale Pyramide</b> mit dem N-Atom an der Spitze. Das freie Elektronenpaar drückt die Bindungen etwas zusammen: <b>107°</b>.'},
+ {k:'CH4',f:'CH₄',n:'Methan-Molekül',c:'C',lig:['H1','H1','H1','H1'],lp:0,arr:'tet',shape:'tetraedrisch',ang:'109,5°',ex:'Vier bindende Elektronenpaare stoßen sich ab und ordnen sich mit größtmöglichem Abstand an: <b>tetraedrisch</b> mit <b>109,5°</b>.'},
+ {k:'CH2O',f:'CH₂O',n:'Methanal-Molekül',c:'C',lig:['O2','H1','H1'],lp:0,arr:'tri',shape:'trigonal-planar',ang:'ca. 120°',ex:'Das C-Atom hat drei Bindungspartner. Die Doppelbindung zählt im EPA-Modell wie <b>ein</b> Elektronenpaar-Bereich. Drei Bereiche ordnen sich in einer Ebene an: <b>trigonal-planar</b> mit <b>ca. 120°</b>.'},
+ {k:'CO2',f:'CO₂',n:'Kohlenstoffdioxid-Molekül',c:'C',lig:['O2','O2'],lp:0,arr:'lin',shape:'linear',ang:'180°',ex:'Das C-Atom bildet zwei Doppelbindungen und hat kein freies Elektronenpaar. Zwei Bereiche stoßen sich maximal ab: Das Molekül ist <b>linear</b> mit <b>180°</b>.'}];
+const ARR={lin:{n:'linear',slots:2,ang:'180°'},tri:{n:'trigonal-planar',slots:3,ang:'120°'},tet:{n:'tetraedrisch',slots:4,ang:'109,5°'}};
+const SHAPES=['linear','gewinkelt','trigonal-planar','trigonal-pyramidal','tetraedrisch'],ANGS=['180°','ca. 120°','109,5°','107°','104,5°'];
+const ACOL={H:['#ffffff','#9aa3ad','#222'],C:['#6b7278','#25292d','#fff'],N:['#5b8cff','#1d3fa8','#fff'],O:['#ff6b5e','#b3261e','#fff']};
+const ARAD={H:15,C:23,N:22,O:22};
+const LIGTXT={H1:'H (Einfachbindung)',O1:'O (Einfachbindung)',O2:'O (Doppelbindung)'};
+const KST={cur:0};
+function kitState(){S.vw=S.vw&&typeof S.vw==='object'&&!Array.isArray(S.vw)?S.vw:{};return S.vw}
+function kitDirs(arr,lp){const t=Math.sqrt(8)/3;if(arr==='tet'&&lp===2)return[[0,.577,.816],[0,.577,-.816],[.816,-.577,0],[-.816,-.577,0]];if(arr==='lin')return[[1,0,0],[-1,0,0]];if(arr==='tri')return[[0,1,0],[-.866,-.5,0],[.866,-.5,0]];
+ return[[0,1,0],[t,-1/3,0],[-t/2,-1/3,t*.866],[-t/2,-1/3,-t*.866]]}
+function kitModel(b){/* Domänen: freie EP zuerst (oben), dann Doppelbindungen, dann Einfachbindungen */
+ const dom=[];for(let i=0;i<b.lp;i++)dom.push({lp:1});
+ b.lig.filter(l=>l[1]==='2').forEach(l=>dom.push({el:l[0],o:2}));b.lig.filter(l=>l[1]!=='2').forEach(l=>dom.push({el:l[0],o:1}));
+ let dirs,flat=false;const A=ARR[b.arr];
+ if(A&&A.slots===dom.length&&dom.length>1)dirs=kitDirs(b.arr,b.lp);
+ else{flat=true;const n=Math.max(dom.length,1);dirs=dom.map((d,i)=>{const a=Math.PI/2+i*2*Math.PI/n;return[Math.cos(a),Math.sin(a),0]})}
+ dom.forEach((d,i)=>d.v=dirs[i]);return{dom,flat}}
+function kitSVG(b,yaw,pitch){const r=kitInner(b,yaw,pitch);return `<svg id="ksvg" viewBox="0 0 320 300" role="img" aria-label="drehbares Molekülmodell" style="width:100%;max-width:360px;display:block;margin:auto;touch-action:none;cursor:grab">${r.inner}</svg><p class="small" id="kmsg" style="text-align:center;margin:4px 0 0">${r.msg}</p>`}
+function kitInner(b,yaw,pitch){const W=320,H=300,cx=W/2,cy=H/2+6,L=92;const{dom,flat}=kitModel(b);
+ const cy_=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const rot=v=>{let[x,y,z]=v;let x1=x*cy_+z*sy,z1=-x*sy+z*cy_;let y2=y*cp-z1*sp,z2=y*sp+z1*cp;return[x1,y2,z2]};
+ const P=v=>{const r=flat?v:rot(v);const s=420/(420+r[2]*L);return{x:cx+r[0]*L*s,y:cy-r[1]*L*s,z:r[2],s}};
+ const it=[];const C=P([0,0,0]);const el=b.c;
+ dom.forEach(d=>{const p=P(d.v);if(d.lp){const pr=P(d.v.map(x=>x*.62));const dx=pr.x-C.x,dy=pr.y-C.y,len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI;
+   const rx=Math.max(16,len*.62+10),ry=15*pr.s;const mx=C.x+dx*.72,my=C.y+dy*.72;
+   it.push({z:pr.z,s:`<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${a.toFixed(1)})"><ellipse rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(255,196,0,.38)" stroke="#d99a00" stroke-width="1.2"/><circle cx="${(rx*.25).toFixed(1)}" cy="-4.5" r="3.2" fill="#7a5600"/><circle cx="${(rx*.25).toFixed(1)}" cy="4.5" r="3.2" fill="#7a5600"/></g>`});return}
+  const dx=p.x-C.x,dy=p.y-C.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;let bs='';
+  const ln=(o)=>`<line x1="${(C.x+nx*o).toFixed(1)}" y1="${(C.y+ny*o).toFixed(1)}" x2="${(p.x+nx*o).toFixed(1)}" y2="${(p.y+ny*o).toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+  bs=d.o===2?ln(-5)+ln(5):ln(0);it.push({z:Math.max(p.z,0)+.001,s:bs});
+  const r=ARAD[d.el]*p.s;it.push({z:p.z,s:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#kg${d.el})" stroke="${ACOL[d.el][1]}" stroke-width="1"/><text x="${p.x.toFixed(1)}" y="${(p.y+5.5*p.s).toFixed(1)}" text-anchor="middle" font-size="${(15*p.s).toFixed(1)}" font-weight="700" fill="${ACOL[d.el][2]}">${d.el}</text>`})});
+ if(el)it.push({z:0,s:`<circle cx="${C.x}" cy="${C.y}" r="${ARAD[el]}" fill="url(#kg${el})" stroke="${ACOL[el][1]}" stroke-width="1"/><text x="${C.x}" y="${C.y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${ACOL[el][2]}">${el}</text>`});
+ it.sort((a,b)=>b.z-a.z);
+ const defs=Object.keys(ACOL).map(e=>`<radialGradient id="kg${e}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${ACOL[e][0]}"/><stop offset=".55" stop-color="${ACOL[e][0]}"/><stop offset="1" stop-color="${ACOL[e][1]}"/></radialGradient>`).join('');
+ const msg=!el?'Wählen Sie zuerst ein Zentralatom.':flat?(b.arr&&ARR[b.arr].slots!==dom.length?`Die Anordnung „${ARR[b.arr].n}“ hat Platz für ${ARR[b.arr].slots} Bereiche – an Ihrem Zentralatom sind es ${dom.length}.`:'Noch keine räumliche Anordnung gewählt (Schritt 4).'):'Ziehen Sie das Modell, um es zu drehen.';
+ return{inner:`<defs>${defs}</defs>${it.map(x=>x.s).join('')}`,msg}}
+function kit(){const box=$('#vw');if(!box)return;const st=kitState();
+ const tg=()=>KIT[KST.cur];
+ if(!KST.b||KST.k!==tg().k){KST.k=tg().k;KST.b={c:'',lig:[],lp:0,arr:'',shape:'',ang:''};KST.yaw=.35;KST.pitch=.22;KST.drag=false;KST.user=false}
+ const b=KST.b,T=tg();
+ const seg=(name,opts,val,lab)=>`<div class="seg" data-f="${name}">${opts.map(o=>`<button aria-pressed="${val===o[0]}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+ box.innerHTML=`<div class="kit-tabs">${KIT.map((m,i)=>`<button class="kt${i===KST.cur?' on':''}" data-i="${i}">${st[m.k]?'✓ ':''}${m.f}</button>`).join('')}</div>
+ <p style="margin:10px 0"><b>Bauen Sie</b> ein ${T.n} (${T.f}) <b>und bestimmen Sie</b> seine räumliche Gestalt!</p>
+ <div class="kit-grid"><div class="kit-ctl">
+  <div class="kst"><b>1 Zentralatom</b>${seg('c',[['C','C'],['N','N'],['O','O']],b.c)}</div>
+  <div class="kst"><b>2 Bindungspartner</b><div class="seg" data-f="add">${Object.entries(LIGTXT).map(([v,t])=>`<button data-v="${v}">+ ${t}</button>`).join('')}</div>
+   <div class="kit-lig">${b.lig.length?b.lig.map((l,i)=>`<span class="chip">${LIGTXT[l]}<button data-del="${i}" aria-label="entfernen">✕</button></span>`).join(''):'<span class="small">noch keine</span>'}</div></div>
+  <div class="kst"><b>3 Freie Elektronenpaare am Zentralatom</b><div class="row" style="align-items:center;margin:4px 0"><button class="btn ghost" data-lp="-1" aria-label="weniger">−</button><b style="font-size:22px;min-width:28px;text-align:center">${b.lp}</b><button class="btn ghost" data-lp="1" aria-label="mehr">+</button></div></div>
+  <div class="kst"><b>4 Anordnung aller Elektronenpaar-Bereiche</b><span class="small" style="display:block">Jede Bindung (auch eine Doppelbindung) und jedes freie Elektronenpaar zählt als ein Bereich.</span>${seg('arr',[['lin','linear'],['tri','trigonal-planar'],['tet','tetraedrisch']],b.arr)}</div>
+  <div class="kst"><b>5 Molekülgestalt und Bindungswinkel</b><div class="row" style="margin-top:4px"><select data-f="shape" aria-label="Molekülgestalt"><option value="">Gestalt …</option>${SHAPES.map(s=>`<option${b.shape===s?' selected':''}>${s}</option>`).join('')}</select><select data-f="ang" aria-label="Bindungswinkel"><option value="">Winkel …</option>${ANGS.map(s=>`<option${b.ang===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="row"><button class="btn lime" id="kchk">Prüfen</button><button class="btn ghost" id="kreset">Neu beginnen</button></div><div id="kfb" class="small" style="margin-top:8px"></div>
+ </div><div class="kit-model" id="kmod">${kitSVG(b,KST.yaw,KST.pitch)}</div></div>`;
+ const rerender=()=>kit();
+ $$('.kt',box).forEach(x=>x.onclick=()=>{KST.cur=+x.dataset.i;rerender()});
+ $$('.seg[data-f]',box).forEach(g=>g.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const f=g.dataset.f,v=btn.dataset.v;
+  if(f==='add'){if(b.lig.length>=4){fb('bad','Mehr als vier Bindungspartner passen hier nicht.');return}b.lig.push(v)}else b[f]=v;rerender()});
+ $$('[data-del]',box).forEach(x=>x.onclick=()=>{b.lig.splice(+x.dataset.del,1);rerender()});
+ $$('[data-lp]',box).forEach(x=>x.onclick=()=>{b.lp=Math.max(0,Math.min(3,b.lp+ +x.dataset.lp));rerender()});
+ $$('select[data-f]',box).forEach(s=>s.onchange=()=>{b[s.dataset.f]=s.value});
+ $('#kreset').onclick=()=>{KST.k=null;rerender()};
+ function fb(c,t){$('#kfb').innerHTML=`<span style="color:var(--${c==='ok'?'ok':'bad'});font-weight:700">${c==='ok'?'✓':'✗'}</span> ${t}`}
+ $('#kchk').onclick=()=>{const want=T.lig.slice().sort().join(),have=b.lig.slice().sort().join();
+  const nb=b.lig.reduce((a,l)=>a+ +l[1],0),e=2*nb+2*b.lp;
+  if(!b.c)return fb('bad','Wählen Sie ein Zentralatom.');
+  if(b.c!==T.c)return fb('bad',`Welches Atom steht in der Mitte? Es ist das Atom, mit dem alle anderen Atome verbunden sind. In ${T.f} ist das nicht ${b.c}.`);
+  if(have!==want){const nH=T.lig.filter(l=>l[0]==='H').length,nO=T.lig.filter(l=>l[0]==='O').length;
+   if(b.lig.filter(l=>l[0]==='H').length!==nH||b.lig.filter(l=>l[0]==='O').length!==nO)return fb('bad',`Prüfen Sie die Anzahl der Bindungspartner: Die Formel ${T.f} zeigt, welche Atome und wie viele am Zentralatom hängen.`);
+   return fb('bad','Die Atome stimmen, aber die Bindungsart nicht. Ein O-Atom braucht zwei Bindungen, um die Edelgaskonfiguration zu erreichen. Hat es nur einen Bindungspartner, bildet es eine Doppelbindung.')}
+  if(b.lp!==T.lp)return fb('bad',`Zählen Sie die Elektronen am Zentralatom: Jede Einfachbindung zählt 2, eine Doppelbindung 4, jedes freie Elektronenpaar 2. Ihr ${b.c}-Atom hat ${e} Elektronen – für die Edelgaskonfiguration braucht es 8 (Oktettregel).`);
+  if(b.arr!==T.arr)return fb('bad',`Die Elektronenpaar-Bereiche stoßen sich ab und ordnen sich mit größtmöglichem Abstand an. Ihr Zentralatom hat ${T.lig.length+T.lp} Bereiche. Welche Anordnung passt dazu?`);
+  if(b.shape!==T.shape)return fb('bad',b.shape?'Für die Molekülgestalt betrachtet man nur die Lage der <b>Atome</b>. Die freien Elektronenpaare bestimmen die Anordnung, sind aber selbst „unsichtbar“. Schauen Sie sich das Modell ohne die gelben Keulen an.':'Wählen Sie die Molekülgestalt.');
+  if(b.ang!==T.ang)return fb('bad',b.ang?(T.lp?'Freie Elektronenpaare beanspruchen mehr Platz als bindende und drücken die Bindungen etwas zusammen. Der Winkel ist deshalb etwas kleiner als der ideale Winkel der Anordnung.':'Ohne freie Elektronenpaare entspricht der Bindungswinkel dem idealen Winkel der Anordnung.'):'Wählen Sie den Bindungswinkel.');
+  st[T.k]=true;save();const nxt=KIT.findIndex(m=>!st[m.k]);
+  fb('ok',`Richtig gebaut! ${T.ex}`+(nxt>=0?` <button class="btn ghost" id="knext" style="margin-top:6px">Weiter mit ${KIT[nxt].f}</button>`:' <b>Alle fünf Moleküle geschafft – Sie sind startklar!</b>'));
+  $$('.kt',box)[KST.cur].textContent='✓ '+T.f;const kn=$('#knext');if(kn)kn.onclick=()=>{KST.cur=nxt;rerender()}};
+ const redraw2=()=>{const sv=$('#ksvg'),ms=$('#kmsg');if(!sv)return false;const r=kitInner(KST.b,KST.yaw,KST.pitch);sv.innerHTML=r.inner;if(ms)ms.innerHTML=r.msg;return true};
+ const sv=$('#ksvg');let sx,sy,y0,p0;
+ sv.onpointerdown=e=>{KST.drag=true;KST.user=true;sx=e.clientX;sy=e.clientY;y0=KST.yaw;p0=KST.pitch;try{sv.setPointerCapture(e.pointerId)}catch(_){}sv.style.cursor='grabbing'};
+ sv.onpointermove=e=>{if(!KST.drag)return;KST.yaw=y0+(e.clientX-sx)*.012;KST.pitch=Math.max(-1.4,Math.min(1.4,p0+(e.clientY-sy)*.012));redraw2()};
+ sv.onpointerup=sv.onpointercancel=()=>{KST.drag=false;sv.style.cursor='grab'};
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!KST.anim&&!reduce){KST.anim=true;let last=0;const tick=t=>{if(!$('#ksvg')){KST.anim=false;return}
+   if(!KST.user&&!KST.drag&&t-last>40){last=t;KST.yaw+=.012;redraw2()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+}
+
 const VW=[['Welche Gestalt hat ein Wasser-Molekül?',['gewinkelt','linear','tetraedrisch','trigonal-planar'],0,'Zwei bindende und zwei freie Elektronenpaare → gewinkelt (104,5°).'],['Welche Gestalt hat ein Kohlenstoffdioxid-Molekül?',['linear','gewinkelt','trigonal-pyramidal','tetraedrisch'],0,'Zwei Elektronenpaar-Bereiche (Doppelbindungen) → linear (180°).'],['Welche Gestalt hat ein Methan-Molekül?',['tetraedrisch','trigonal-planar','linear','gewinkelt'],0,'Vier bindende Elektronenpaare → tetraedrisch (109,5°).']];
 
 /* ---------- Lernschritt ---------- */
@@ -646,7 +757,7 @@ function initS5(){const SER={
  const resetV=()=>{$$('#lvm button').forEach(b=>b.setAttribute('aria-pressed','false'));lupd()};seg('lsm',resetV);seg('lst',resetV);seg('lvm',lupd);lupd()}
 
 /* ---------- Lernnachweis ---------- */
-function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let tx=`LERNNACHWEIS – SOL Chemie 11: Polare Atombindung und zwischenmolekulare Wechselwirkungen\nKlasse: ${S.kl||'–'}\nDatum: ${ds}\n`;
+function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let tx=`LERNNACHWEIS – SOL Chemie 11: Polare Atombindung und zwischenmolekulare Wechselwirkungen\n${window.MEBIS_ZW?'':`Klasse: ${S.kl||'–'}\n`}Datum: ${ds}\n`;
  let html='';const rep=[];
  STEPS.forEach(s=>{const P=s.tasks.filter(isP),W=s.tasks.filter(isW);const pd=P.filter(t=>S.t[t.id]&&S.t[t.id].done),wd=W.filter(t=>S.t[t.id]&&S.t[t.id].done);const first=pd.concat(wd).filter(t=>S.t[t.id].first).length;const min=Math.round((S.time[s.id]||0)/60000);
   tx+=`\nLernschritt ${s.nr} – ${s.title}\n  Pflicht: ${pd.length}/${P.length} · Wahl: ${wd.length}/${W.length} · beim ersten Versuch richtig/vollständig: ${first} · Exit-Ticket: ${S.ex[s.id]!=null?S.ex[s.id]+'/3':'offen'} · Lernzeit ca. ${min} min\n`;
@@ -654,7 +765,7 @@ function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let t
   html+=`<tr><td>${s.nr} ${s.title}</td><td class="n">${pd.length}/${P.length}</td><td class="n">${wd.length}/${W.length}</td><td class="n">${S.ex[s.id]!=null?S.ex[s.id]+'/3':'–'}</td><td class="n">${min} min</td></tr>`});
  if(rep.length)tx+=`\nNoch einmal üben: Aufgaben ${rep.join(', ')}\n`;
  return `<div class="card"><h1 style="font-size:clamp(28px,4.5vw,40px)">Lernnachweis</h1><p>Hier sehen Sie Ihren Stand. Kopieren Sie den Lernnachweis und laden Sie ihn in mebis in der Aufgabe „Lernnachweis SOL Polarität und ZMW“ hoch (als Text einfügen oder als Datei). Ihren Namen müssen Sie hier nicht eintragen – mebis ordnet Ihre Abgabe automatisch Ihnen zu.</p>
- <div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label></div>
+ ${window.MEBIS_ZW?'':`<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label></div>`}
  <div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Lernschritt</th><th>Pflicht</th><th>Wahl</th><th>Exit</th><th>Zeit</th></tr></thead><tbody>${html}</tbody></table></div>
  ${rep.length?`<div class="box falle"><b class="h">Noch einmal üben</b>Aufgaben ${rep.join(', ')} – öffnen Sie die Aufgabe und tippen Sie auf „Noch einmal üben“.</div>`:''}
  <h3>Text für mebis</h3><textarea id="ptx" readonly style="min-height:240px;font-size:14px">${esc(tx)}</textarea>
@@ -674,8 +785,7 @@ function route(){track();try{speechSynthesis.cancel()}catch(e){}const h=location
  if(s){curStep=s.id;app.innerHTML=stepView(s);phaseSetup(s);tabs();({s1:initS1,s2:initS2,s3:initS3,s4:initS4,s5:initS5})[s.id]();s.tasks.filter(vis).forEach(renderTask);exitTicket(s);nav(s.id)}
  else if(h==='nachweis'){curStep=null;app.innerHTML=proof();initProof();bindName();nav('nachweis')}
  else{curStep=null;app.innerHTML=start();bindName();nav('start');
-  $('#vw').innerHTML=VW.map(([q,o,c,e],k)=>`<div style="margin:8px 0"><b>${q}</b><div class="seg" data-k="${k}">${shuffle(o.map((x,i)=>[x,i===c])).map(([x,ok])=>`<button data-ok="${ok?1:0}" aria-pressed="false">${x}</button>`).join('')}</div><div class="small" id="vw${k}"></div></div>`).join('');
-  $$('#vw .seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+g.dataset.k;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#vw'+k).innerHTML=b.dataset.ok==='1'?`<span style="color:var(--ok)">✓ Richtig.</span> ${VW[k][3]}`:`<span style="color:var(--bad)">✗ Nicht ganz.</span> ${VW[k][3]} Wiederholen Sie bei Bedarf das Arbeitsblatt zum EPA-Modell.`})}
+  kit()}
  window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 }
