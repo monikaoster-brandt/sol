@@ -5,18 +5,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOL Chemie · Polarität &amp; ZMW</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ruhig, klar, wie ein gutes Schulheft – Schülerinnen und Schüler arbeiten allein.
    IDEA: ein Lernpfad aus fünf Stationen, jede Station = Input, dann Aufgaben nach Niveau.
    PICTURE: Strukturformeln, Simulationen und Diagramme, fachlich exakt gezeichnet.
-   COLOUR+TYPE: Schulfarben Grau/Limette, δ+ rot, δ− blau, H-Brücken grün; Source Sans 3.
+   COLOUR+TYPE: Schulfarben Grau/Limette, δ+ rot, δ− blau, H-Brücken grün; system-ui.
    LAYOUT: eine Spalte bis 860px, Karten für Aufgaben, Navigation oben. */
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f3,#14171a);--card:light-dark(#fff,#1d2125);--ink:light-dark(#1d2124,#e9ecee);--mut:light-dark(#5b6168,#a6adb4);--line:light-dark(#dfe2dc,#30363c);--lime:light-dark(#8aa312,#b6cf3a);--limebg:light-dark(#f1f6dc,#2a3214);--grey:light-dark(#3d4247,#cfd3d6);--dp:light-dark(#c0392b,#ff7b6e);--dm:light-dark(#1f5fa8,#77b0ff);--hb:light-dark(#2e8b3a,#6fd47c);--ok:light-dark(#2e7d32,#7bd681);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#fff4d6,#3a3115)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;hyphens:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;hyphens:none}
 a{color:var(--dm)}button,select,input,textarea{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.15;text-wrap:balance;margin:.2em 0 .4em}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,14px)}
@@ -69,11 +67,11 @@ main{padding:18px 0 40px}
 .pane[hidden]{display:none}
 .say{float:right;margin:0 0 6px 10px}
 figure{margin:12px 0}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
-svg .at{font:600 20px "Source Sans 3",sans-serif;fill:currentColor}
-svg .dp{font:700 15px "Source Sans 3",sans-serif;fill:var(--dp)}
-svg .dm{font:700 15px "Source Sans 3",sans-serif;fill:var(--dm)}
-svg .lb{font:15px "Source Sans 3",sans-serif;fill:currentColor}
-svg .sm{font:13px "Source Sans 3",sans-serif;fill:var(--mut)}
+svg .at{font:600 20px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:currentColor}
+svg .dp{font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--dp)}
+svg .dm{font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--dm)}
+svg .lb{font:15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:currentColor}
+svg .sm{font:13px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--mut)}
 .molbox{display:flex;justify-content:center;color:var(--ink)}
 .molbox svg{max-width:100%;height:auto}
 .vid{display:grid;gap:10px}
@@ -159,7 +157,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;padding:20px 0 40px}
 /* ---------- Speicher ---------- */
 const KEY='sol-chem11-polar-zmw-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};
+S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,7 +264,7 @@ function tugFig(){const g=(id,cx)=>`<radialGradient id="${id}" cx="${cx}%" cy="5
   <ellipse cx="-21.5" cy="17" rx="40" ry="17" fill="url(#tg2)" transform="rotate(141.7 -21.5 17)"/><ellipse cx="21.5" cy="17" rx="40" ry="17" fill="url(#tg2)" transform="rotate(38.3 21.5 17)"/>${body(MOL.H2O)}<text x="0" y="72" text-anchor="middle" class="sm">zum O-Atom verschoben</text></svg>`;
  return `<div class="row" style="justify-content:center;gap:10px;color:var(--ink)"><div style="text-align:center">${H2}<div class="small"><b>Wasserstoff-Molekül</b></div></div><div style="text-align:center">${W}<div class="small"><b>Wasser-Molekül</b></div></div></div>`}
 function jetFig(){const one=(x,lab,col,bend)=>`<rect x="${x-11}" y="10" width="22" height="64" rx="3" fill="${col}" fill-opacity=".55" stroke="currentColor"/><path d="M${x-6} 74 L${x+6} 74 L${x} 88 Z" fill="currentColor"/><path d="M${x} 88 Q ${x+bend*0.3} 170 ${x+bend} 250" fill="none" stroke="${col}" stroke-width="4"/><rect x="${x+22}" y="140" width="80" height="14" rx="7" fill="var(--dm)" transform="rotate(-20 ${x+62} 147)"/><text x="${x+62}" y="128" text-anchor="middle" class="sm">− − − −</text><text x="${x}" y="278" text-anchor="middle" class="lb" font-weight="700">${lab}</text>`;
- return `<div class="molbox"><svg viewBox="0 0 420 290" width="420" height="290" role="img" aria-label="Wasserstrahl und Heptan-Strahl neben einem geladenen Stab">${one(70,'Wasser','#3a8fd8',46)}${one(270,'Heptan','#c9a400',0)}<text x="210" y="60" text-anchor="middle" style="font:800 46px 'Source Sans 3',sans-serif;fill:var(--lime)">?</text></svg></div>`}
+ return `<div class="molbox"><svg viewBox="0 0 420 290" width="420" height="290" role="img" aria-label="Wasserstrahl und Heptan-Strahl neben einem geladenen Stab">${one(70,'Wasser','#3a8fd8',46)}${one(270,'Heptan','#c9a400',0)}<text x="210" y="60" text-anchor="middle" style="font:800 46px system-ui,sans-serif;fill:var(--lime)">?</text></svg></div>`}
 function tubeFig(){const tube=(x,top,bot,two,l1,l2)=>`<path d="M${x-26} 30 V200 a26 26 0 0 0 52 0 V30" fill="none" stroke="currentColor" stroke-width="2.4"/>${two?`<rect x="${x-24}" y="80" width="48" height="60" fill="${top}"/><path d="M${x-24} 140 H${x+24} V200 a24 24 0 0 1 -48 0 Z" fill="${bot}"/><line x1="${x-24}" y1="140" x2="${x+24}" y2="140" stroke="currentColor" stroke-dasharray="4 3"/>`:`<path d="M${x-24} 80 H${x+24} V200 a24 24 0 0 1 -48 0 Z" fill="${top}"/>`}<text x="${x}" y="252" text-anchor="middle" class="sm">${l1}</text><text x="${x}" y="268" text-anchor="middle" class="sm">${l2}</text>`;
  return `<div class="molbox"><svg viewBox="0 0 440 280" width="440" height="280" role="img" aria-label="Drei Reagenzgläser mit Flüssigkeitsgemischen" style="color:var(--ink)">${tube(80,'#f2c94c','#9fd3ff',1,'Wasser +','Speiseöl')}${tube(220,'#b7c9ef','',0,'Wasser +','Ethanol')}${tube(360,'#f3dc8a','',0,'Benzin +','Speiseöl')}</svg></div>`}
 
@@ -445,7 +443,7 @@ window.STEPS=STEPS;
 <script>
 {
 const STEPS=window.STEPS;const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};
+const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -473,8 +471,8 @@ function start(){return `
 <p><span class="badge p">★ Pflicht</span> Grundlagen &nbsp; <span class="badge p">★★ Pflicht</span> Anwenden &nbsp; <span class="badge w">★★★ Wahl</span> Vertiefung</p>
 <p>Die Pflichtaufgaben reichen zum Bestehen. Die Wahlaufgaben (★★★) brauchen Sie für höhere Notenpunkte. Am Ende jedes Lernschritts steht ein kurzes <b>Exit-Ticket</b>.</p>
 <p>Bei Auswahlaufgaben erhalten Sie nach einem Fehler einen Tipp und eine zweite Chance. Bei Erklär-Aufgaben schreiben Sie zuerst selbst und vergleichen dann mit dem <b>Erwartungshorizont</b>. Gestufte Hilfen, Satzbausteine und der Wortspeicher stehen direkt bei den Aufgaben.</p>
-<p>Ihr Fortschritt wird nur auf diesem Gerät gespeichert. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> und laden ihn in mebis hoch.</p></div>
-<div class="row"><label style="flex:1 1 200px">Name<br><input id="nm" value="${esc(S.name||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" placeholder="z. B. 11S4" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 200px">Zweig<br><select id="zw" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"><option value="">bitte wählen</option><option value="S"${S.zw==='S'?' selected':''}>Sozialwesen (S)</option><option value="U"${S.zw==='U'?' selected':''}>Gesundheit (U)</option><option value="T"${S.zw==='T'?' selected':''}>Technik (T)</option></select></label></div><p class="small">Der Zweig bestimmt, welche Aufgaben Sie sehen: Die Technikklassen haben laut Lehrplan eine zusätzliche Pflichtaufgabe.</p></div>
+<p>Ihr Fortschritt wird nur auf diesem Gerät gespeichert; Sie geben hier keinen Namen ein. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> und laden ihn in mebis hoch.</p></div>
+<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" placeholder="z. B. 11S4" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 200px">Zweig<br><select id="zw" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"><option value="">bitte wählen</option><option value="S"${S.zw==='S'?' selected':''}>Sozialwesen (S)</option><option value="U"${S.zw==='U'?' selected':''}>Gesundheit (U)</option><option value="T"${S.zw==='T'?' selected':''}>Technik (T)</option></select></label></div><p class="small">Der Zweig bestimmt, welche Aufgaben Sie sehen: Die Technikklassen haben laut Lehrplan eine zusätzliche Pflichtaufgabe.</p></div>
 <div class="card"><h2>Vorwissen-Check: Raumformeln (EPA-Modell)</h2><p class="small">Sie brauchen die Molekülgestalt aus dem EPA-Modell. Prüfen Sie kurz, ob Sie sie noch wissen (zählt nicht für den Lernnachweis).</p><div id="vw"></div></div>
 <div class="card"><h2>Ihr Lernpfad</h2><div class="path">${STEPS.map(s=>{const P=s.tasks.filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length;return `<a href="#${s.id}" class="${d===P.length?'fin':''}"><b>${s.nr} ${s.title}</b><span>${d} von ${P.length} Pflichtaufgaben${S.ex[s.id]!=null?` · Exit-Ticket ${S.ex[s.id]}/3`:''}</span></a>`}).join('')}</div></div>`}
 const VW=[['Welche Gestalt hat ein Wasser-Molekül?',['gewinkelt','linear','tetraedrisch','trigonal-planar'],0,'Zwei bindende und zwei freie Elektronenpaare → gewinkelt (104,5°).'],['Welche Gestalt hat ein Kohlenstoffdioxid-Molekül?',['linear','gewinkelt','trigonal-pyramidal','tetraedrisch'],0,'Zwei Elektronenpaar-Bereiche (Doppelbindungen) → linear (180°).'],['Welche Gestalt hat ein Methan-Molekül?',['tetraedrisch','trigonal-planar','linear','gewinkelt'],0,'Vier bindende Elektronenpaare → tetraedrisch (109,5°).']];
@@ -648,22 +646,22 @@ function initS5(){const SER={
  const resetV=()=>{$$('#lvm button').forEach(b=>b.setAttribute('aria-pressed','false'));lupd()};seg('lsm',resetV);seg('lst',resetV);seg('lvm',lupd);lupd()}
 
 /* ---------- Lernnachweis ---------- */
-function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let tx=`LERNNACHWEIS – SOL Chemie 11: Polare Atombindung und zwischenmolekulare Wechselwirkungen\nName: ${S.name||'–'}\nKlasse: ${S.kl||'–'}\nDatum: ${ds}\n`;
+function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let tx=`LERNNACHWEIS – SOL Chemie 11: Polare Atombindung und zwischenmolekulare Wechselwirkungen\nKlasse: ${S.kl||'–'}\nDatum: ${ds}\n`;
  let html='';const rep=[];
  STEPS.forEach(s=>{const P=s.tasks.filter(isP),W=s.tasks.filter(isW);const pd=P.filter(t=>S.t[t.id]&&S.t[t.id].done),wd=W.filter(t=>S.t[t.id]&&S.t[t.id].done);const first=pd.concat(wd).filter(t=>S.t[t.id].first).length;const min=Math.round((S.time[s.id]||0)/60000);
   tx+=`\nLernschritt ${s.nr} – ${s.title}\n  Pflicht: ${pd.length}/${P.length} · Wahl: ${wd.length}/${W.length} · beim ersten Versuch richtig/vollständig: ${first} · Exit-Ticket: ${S.ex[s.id]!=null?S.ex[s.id]+'/3':'offen'} · Lernzeit ca. ${min} min\n`;
   s.tasks.filter(vis).forEach((t,i)=>{const st=S.t[t.id];if(t.type==='self'&&S.txt[t.id])tx+=`  Aufgabe ${s.nr}.${i+1} (${'★'.repeat(t.lv)}): ${S.txt[t.id].replace(/\s+/g,' ').trim()}${st&&st.eh?` [Selbstkontrolle: ${st.eh.length}/${st.n} Punkte]`:''}\n`;if(st&&st.done&&st.first===false)rep.push(`${s.nr}.${i+1}`)});
   html+=`<tr><td>${s.nr} ${s.title}</td><td class="n">${pd.length}/${P.length}</td><td class="n">${wd.length}/${W.length}</td><td class="n">${S.ex[s.id]!=null?S.ex[s.id]+'/3':'–'}</td><td class="n">${min} min</td></tr>`});
  if(rep.length)tx+=`\nNoch einmal üben: Aufgaben ${rep.join(', ')}\n`;
- return `<div class="card"><h1 style="font-size:clamp(28px,4.5vw,40px)">Lernnachweis</h1><p>Hier sehen Sie Ihren Stand. Kopieren Sie den Lernnachweis und laden Sie ihn in mebis in der Aufgabe „Lernnachweis SOL Polarität und ZMW“ hoch (als Text einfügen oder als Datei).</p>
- <div class="row"><label style="flex:1 1 200px">Name<br><input id="nm" value="${esc(S.name||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label></div>
+ return `<div class="card"><h1 style="font-size:clamp(28px,4.5vw,40px)">Lernnachweis</h1><p>Hier sehen Sie Ihren Stand. Kopieren Sie den Lernnachweis und laden Sie ihn in mebis in der Aufgabe „Lernnachweis SOL Polarität und ZMW“ hoch (als Text einfügen oder als Datei). Ihren Namen müssen Sie hier nicht eintragen – mebis ordnet Ihre Abgabe automatisch Ihnen zu.</p>
+ <div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label></div>
  <div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Lernschritt</th><th>Pflicht</th><th>Wahl</th><th>Exit</th><th>Zeit</th></tr></thead><tbody>${html}</tbody></table></div>
  ${rep.length?`<div class="box falle"><b class="h">Noch einmal üben</b>Aufgaben ${rep.join(', ')} – öffnen Sie die Aufgabe und tippen Sie auf „Noch einmal üben“.</div>`:''}
  <h3>Text für mebis</h3><textarea id="ptx" readonly style="min-height:240px;font-size:14px">${esc(tx)}</textarea>
  <div class="row"><button class="btn lime" id="cp">Lernnachweis kopieren</button><button class="btn ghost" id="dl">Als Textdatei speichern</button><button class="btn ghost" id="pr">Drucken / als PDF</button></div><div class="fb" id="pf"></div>
  <details class="hilfe" style="margin-top:16px"><summary>Fortschritt auf diesem Gerät löschen</summary><p>Löscht alle Antworten und Ergebnisse dieser Lerneinheit auf diesem Gerät.</p><button class="btn sm" id="del">Ja, alles löschen</button></details></div>`}
 function initProof(){const f=$('#pf');$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#ptx').value);setFb(f,'ok','Kopiert! Fügen Sie den Text in mebis ein.')}catch(e){$('#ptx').select();setFb(f,'neu','Der Text ist markiert – kopieren Sie ihn mit Strg + C bzw. „Kopieren“.')}};
- $('#dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#ptx').value],{type:'text/plain'}));a.download=`Lernnachweis_SOL_Polaritaet_ZMW_${(S.name||'Name').replace(/[^A-Za-zÄÖÜäöüß0-9]+/g,'_')}.txt`;document.body.appendChild(a);a.click();a.remove();setFb(f,'neu','Falls keine Datei erscheint, nutzen Sie „Lernnachweis kopieren“.')}catch(e){setFb(f,'neu','Speichern ist hier nicht möglich – bitte kopieren Sie den Text.')}};
+ $('#dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#ptx').value],{type:'text/plain'}));a.download=`Lernnachweis_SOL_Polaritaet_ZMW.txt`;document.body.appendChild(a);a.click();a.remove();setFb(f,'neu','Falls keine Datei erscheint, nutzen Sie „Lernnachweis kopieren“.')}catch(e){setFb(f,'neu','Speichern ist hier nicht möglich – bitte kopieren Sie den Text.')}};
  $('#pr').onclick=()=>{try{window.print()}catch(e){setFb(f,'neu','Drucken ist hier nicht möglich – bitte kopieren Sie den Text.')}};
  $('#del').onclick=()=>{S={t:{},ex:{},time:{},txt:{}};save();location.hash='#start';route()}}
 
