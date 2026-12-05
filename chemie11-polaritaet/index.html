@@ -645,6 +645,12 @@ function kitInner(b,yaw,pitch,opt={}){const W=320,H=300,cx=W/2,cy=H/2-4,L=96,F=3
   else it.push({z:zb,s:tube(C.x,C.y,p.x,p.y,w1,w2,p.z/2)});
   it.push({z:p.z,s:ball(p.x,p.y,ARAD[d.el]*1.15*p.s,d.el,p.z,di)})});
  if(el)it.push({z:0,s:ball(C.x,C.y,ARAD[el]*1.15*C.s,el,0,'c')});
+ if(opt.dip&&opt.cen&&opt.cen.p&&opt.cen.n){const A=P(opt.cen.p),B=P(opt.cen.n);let dx=B.x-A.x,dy=B.y-A.y;const d=Math.hypot(dx,dy);if(d>3){dx/=d;dy/=d;
+  let px=-dy,py=dx;if(Math.abs(dx)>.8){if(py<0){px=-px;py=-py}}else if(px>0){px=-px;py=-py}
+  const off=Math.abs(dx)>.8?108:128,mx=C.x+px*off,my=C.y+py*off,half=72,w=30,ang=Math.atan2(dy,dx)*180/Math.PI;
+  it.push({z:-100,s:`<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect x="${-half}" y="${-w/2}" width="${half}" height="${w}" rx="5" fill="#d32f2f" stroke="#8e1b1b" stroke-width="1.5"/><rect x="0" y="${-w/2}" width="${half}" height="${w}" rx="5" fill="#1e63d6" stroke="#0d3c8c" stroke-width="1.5"/><rect x="${-half}" y="${-w/2}" width="${2*half}" height="${w/3}" rx="5" fill="#fff" opacity=".25"/></g>`+
+   [['+',-1],['−',1]].map(([t,s])=>{const x=mx+s*dx*(half-17),y=my+s*dy*(half-17);return `<text x="${x.toFixed(1)}" y="${(y+8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">${t}</text>`}).join('')});
+  [[A,'#c62828',-1],[B,'#1565c0',1]].forEach(([Q,col,s])=>{const ex=mx+s*dx*half*.55,ey=my+s*dy*half*.55;it.push({z:-99,s:`<line x1="${Q.x.toFixed(1)}" y1="${Q.y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>`})})}}
  if(opt.cen){const mk=(v,pos)=>{const q=P(v);const col=pos?'#c62828':'#1565c0';return `<g><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${pos?9:15}" fill="${col}" fill-opacity=".35" stroke="${col}" stroke-width="2.5"/><text x="${(q.x+(pos?-14:-27)).toFixed(1)}" y="${(q.y+(pos?22:5)).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${pos?'⊕':'⊖'}</text></g>`};it.push({z:-99,s:mk(opt.cen.n,0)+mk(opt.cen.p,1)})}
  it.sort((a,b)=>b.z-a.z);
  const msg=!el?'Wählen Sie zuerst ein Zentralatom.':n<2?'Fügen Sie Bindungspartner hinzu.':n>4?'So viele Elektronenpaare passen nicht um das Zentralatom.':'Ziehen Sie das Modell, um es zu drehen.';
@@ -1013,8 +1019,8 @@ function initS4(){tabs();
     if(!dip){el.innerHTML=head(6,noq?[3,5]:[5])+model(curOpt)+`<div class="fb show ok">✓ Richtig: Das ${MN[cur]}-Molekül ist <b>kein Dipolmolekül</b>${noq?'':', obwohl es polare Bindungen enthält'}. Schritt 5 entfällt.</div>`+end('LDW',noq?'Ohne Partialladungen wirken zwischen den Molekülen nur London-Dispersions-Wechselwirkungen.':'Die Wirkungen der polaren Bindungen heben sich auf; zwischen den Molekülen wirken nur London-Dispersions-Wechselwirkungen.');bindRot(null);return}
     p4()})};
   /* ---- Schritt 5: Wasserstoffbrücken ---- */
-  const p4=()=>{const c=centers(L.b,L.q);curOpt={q:L.q,cen:c};const hb=T.lig.includes('H1')&&['N','O','F'].includes(T.c);
-   el.innerHTML=head(5)+`<div class="fb show ok" style="margin:0 0 8px">✓ Richtig: Das ${MN[cur]}-Molekül ist ein <b>Dipolmolekül</b>.</div><p style="margin:0 0 8px"><b>Entscheiden Sie</b>, ob im Molekül ein H-Atom an ein N-, O- oder F-Atom gebunden ist!</p>
+  const p4=()=>{const c=centers(L.b,L.q);curOpt={q:L.q,cen:c,dip:1};const hb=T.lig.includes('H1')&&['N','O','F'].includes(T.c);
+   el.innerHTML=head(5)+`<div class="fb show ok" style="margin:0 0 8px">✓ Richtig: Das ${MN[cur]}-Molekül ist ein <b>Dipolmolekül</b>. Wie ein Stabmagnet hat es ein positives (+) und ein negatives (−) Ende – im Modell als Stab eingezeichnet.</div><p style="margin:0 0 8px"><b>Entscheiden Sie</b>, ob im Molekül ein H-Atom an ein N-, O- oder F-Atom gebunden ist!</p>
    <div class="kit-grid"><div class="kit-ctl"><div class="row"><button class="btn sm" data-a="1">Ja</button><button class="btn sm" data-a="0">Nein</button><button class="btn ghost" id="lh">Hilfe</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
    bindRot(null);
    $('#lh',el).onclick=()=>fbx('','Schauen Sie im Modell nach, mit welchem Atom jedes H-Atom über einen Stab verbunden ist. Nur wenn ein H-Atom <b>direkt</b> an ein N-, O- oder F-Atom gebunden ist, sind Wasserstoffbrücken möglich.');
