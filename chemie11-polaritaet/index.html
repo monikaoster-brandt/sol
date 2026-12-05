@@ -144,7 +144,18 @@ details.hilfe summary{cursor:pointer;font-weight:600;min-height:28px}
 .phnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 4px;padding:6px 0;scroll-margin-top:12px}
 @media(min-width:601px){.phnav{scroll-margin-top:160px}}
 .phnav button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px}
-.phnav button[aria-current=step]{background:var(--grey);color:var(--card);border-color:var(--grey)}
+.phnav button,.ph{--pc:var(--grey)}
+.phnav button[data-ph="0"],.ph[data-p="0"]{--pc:#b45309}
+.phnav button[data-ph="1"],.ph[data-p="1"]{--pc:#1d4ed8}
+.phnav button[data-ph="2"],.ph[data-p="2"]{--pc:#6d28d9}
+.phnav button[data-ph="3"],.ph[data-p="3"]{--pc:#0e7490}
+.phnav button{border-top:5px solid var(--pc);color:var(--pc)}
+@media(prefers-color-scheme:dark){.phnav button{color:color-mix(in srgb,var(--pc) 55%,#fff)}}
+.phnav button[aria-current=step]{background:var(--pc);color:#fff;border-color:var(--pc)}
+.phhead{display:flex;align-items:center;gap:10px;background:var(--pc);color:#fff;border-radius:12px;padding:10px 16px;margin:10px 0 12px;font-weight:800;font-size:19px}
+.phhead span{font-weight:500;font-size:15px;opacity:.92}
+.ph[data-p="0"] .card,.ph[data-p="1"] .card,.ph[data-p="3"] .card{border-top:5px solid var(--pc)}
+.ph[data-p="0"] .kicker,.ph[data-p="1"] .kicker,.ph[data-p="3"] .kicker{color:color-mix(in srgb,var(--pc) 85%,var(--ink))}
 .phnav .pc{font-weight:400;font-size:13px}
 @media(max-width:480px){.phnav button{font-size:13px}}
 h2.grp{margin-top:22px;padding-top:6px;border-top:2px solid var(--line)}h2.grp .small{display:block;font-weight:400}
@@ -627,12 +638,12 @@ function stepView(s){const P=s.tasks.filter(isP),W=s.tasks.filter(isW);let n=0;c
   <div class="small" style="margin-top:6px">LehrplanPLUS Chemie 11 (Sozialwesen, Gesundheit, Technik) · Lernbereich 4: Molekulare Stoffe und Elektronenpaarbindung</div></div></div>`;
  const phn=`<nav class="phnav" aria-label="Phasen des Lernschritts">${['① Einstieg','② Wissen','③ Aufgaben','④ Exit-Ticket'].map((l,i)=>`<button data-ph="${i}">${l}<span class="pc" id="pc${i}"></span></button>`).join('')}</nav>`;
  const nxt=(i,l)=>`<div class="row" style="justify-content:flex-end"><button class="btn lime gph" data-to="${i}">${l} →</button></div>`;
- return head+phn+`<section class="ph" data-p="0"><div id="inp0"></div>${nxt(1,'Weiter zum Wissen')}</section>
- <section class="ph" data-p="1"><div id="inp1"></div>${nxt(2,'Weiter zu den Aufgaben')}</section>
- <section class="ph" data-p="2"><p class="small">Wortspeicher: <a href="#" data-do="glos">öffnen</a> · EN-Werte: <a href="#" data-do="en">EN-Tabelle</a></p>
+ return head+phn+`<section class="ph" data-p="0"><div class="phhead">① Einstieg <span>Worum geht es? Werden Sie neugierig.</span></div><div id="inp0"></div>${nxt(1,'Weiter zum Wissen')}</section>
+ <section class="ph" data-p="1"><div class="phhead">② Wissen <span>Lesen, anschauen, ausprobieren.</span></div><div id="inp1"></div>${nxt(2,'Weiter zu den Aufgaben')}</section>
+ <section class="ph" data-p="2"><div class="phhead">③ Aufgaben <span>Wenden Sie Ihr Wissen an.</span></div><p class="small">Wortspeicher: <a href="#" data-do="glos">öffnen</a> · EN-Werte: <a href="#" data-do="en">EN-Tabelle</a></p>
   <h2 class="grp p">Pflichtaufgaben <span class="small">★ Grundlagen · ★★ Anwenden – reichen zum Bestehen</span></h2>${P.map(t=>taskHTML(t,s,num(t))).join('')}
   ${W.length?`<h2 class="grp w">Wahlaufgaben <span class="small">★★★ Vertiefung – für höhere Notenpunkte</span></h2>${W.map(t=>taskHTML(t,s,num(t))).join('')}`:''}${nxt(3,'Weiter zum Exit-Ticket')}</section>
- <section class="ph" data-p="3"><div class="card" id="exit"><div class="kicker">Exit-Ticket</div><h2>Drei kurze Fragen zum Abschluss</h2><div id="exq"></div></div>
+ <section class="ph" data-p="3"><div class="phhead">④ Exit-Ticket <span>Überprüfen Sie, was Sie gelernt haben.</span></div><div class="card" id="exit"><div class="kicker">Exit-Ticket</div><h2>Drei kurze Fragen zum Abschluss</h2><div id="exq"></div></div>
  <div class="row" style="justify-content:space-between">${s.nr>1?`<a class="btn ghost" href="#s${s.nr-1}">← Lernschritt ${s.nr-1}</a>`:'<span></span>'}${s.nr<5?`<a class="btn lime" href="#s${s.nr+1}">Lernschritt ${s.nr+1} →</a>`:'<a class="btn lime" href="#nachweis">Zum Lernnachweis →</a>'}</div></section>`}
 function phaseSetup(s){const tmp=document.createElement('div');tmp.innerHTML=s.input();const kids=[...tmp.children];$('#inp0').append(kids[0]);kids.slice(1).forEach(k=>$('#inp1').append(k));
  const show=i=>{PH=i;$$('.ph').forEach(x=>x.hidden=+x.dataset.p!==i);$$('.phnav button').forEach(x=>x.setAttribute('aria-current',+x.dataset.ph===i?'step':'false'))};
