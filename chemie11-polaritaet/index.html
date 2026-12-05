@@ -54,7 +54,7 @@ main{padding:18px 0 40px}
 @media(min-width:600px){.txt p,.txt li{text-align:justify}}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(30px,5vw,44px)}
+.intro h1{font-size:clamp(30px,5vw,44px)}
 .kicker{font-size:15px;color:var(--mut);font-weight:600}
 .box{border-radius:12px;padding:12px 16px;margin:12px 0}
 .box.merke{background:var(--limebg);border:1px solid var(--lime)}
@@ -95,6 +95,16 @@ table.t td.n{text-align:right;white-space:nowrap}
 .dd-mols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.dd-mol{margin:0;border:1px solid var(--line);border-radius:12px;padding:6px;background:light-dark(#fff,#15181b)}.dd-mol svg{width:100%;display:block}
 .ddz rect{fill:transparent;stroke:var(--mut);stroke-dasharray:4 3;stroke-width:1.5;cursor:pointer}.ddz text{font-size:17px;font-weight:800;fill:var(--ink)}
 .ddz.p text{fill:var(--dp)}.ddz.m text{fill:var(--dm)}.ddz.on rect{stroke-dasharray:none}.ddz.ok rect{stroke:var(--ok);stroke-width:3}.ddz.no rect{stroke:var(--bad);stroke-width:3}
+.intro{background:linear-gradient(135deg,#0f4c5c 0%,#1d3b8a 60%,#4c2a85 100%);color:#fff;border:0;padding:22px 22px 18px;box-shadow:0 8px 24px rgba(29,59,138,.25)}
+.intro .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;letter-spacing:.3px}
+.hero h1{color:#fff;margin:10px 0 14px}.intro img{box-shadow:0 6px 18px rgba(0,0,0,.3)}.intro figcaption{color:rgba(255,255,255,.75)}.intro .lead{font-size:18px;margin:12px 0 0;color:#fff}
+.sec{padding-top:0;overflow:hidden}.sechead{margin:0 -20px 14px;padding:12px 20px;background:var(--sc);color:#fff;font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}.sechead span{font-weight:500;font-size:15px;opacity:.9}
+.sec-how{--sc:#374151}.sec-vw{--sc:#4d7c0f;background:light-dark(#f6faec,#1c2316);border-color:light-dark(#cfe0a8,#3d4f22)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 12px}
+.how div{border-radius:12px;padding:12px;border-top:5px solid var(--hc);background:color-mix(in srgb,var(--hc) 9%,var(--card));font-size:15px;line-height:1.4}
+.how b.t{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:4px;color:color-mix(in srgb,var(--hc) 80%,var(--ink))}.how b.t i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--hc);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.pcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-left:5px solid #b45309;border-radius:10px;padding:10px 12px;margin:8px 0}.pcard .pk{font-weight:800;font-size:18px;color:#b45309;min-width:34px}.pready{white-space:nowrap;font-size:15px;display:flex;gap:6px;align-items:center}.pready input{width:22px;height:22px}
+.box.pbox{background:light-dark(#fff4e6,#2e2213);border:1px solid light-dark(#f3c98b,#6b4a1d);border-left:6px solid #b45309}.box.pbox .h{color:light-dark(#9a3412,#fdba74)}
 :root{--pf:#B42332;--wa:#21834A}
 .task{--tc:var(--pf);border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-left:6px solid var(--tc);padding-top:0;overflow:hidden}
 .task.w{--tc:var(--wa)}
@@ -205,7 +215,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;padding:20px 0 40px}
 /* ---------- Speicher ---------- */
 const KEY='sol-chem11-polar-zmw-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;S.ext=S.ext||{};if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
+S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;S.ext=S.ext||{};S.pr=S.pr||{ready:{},ziel:{}};if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -551,7 +561,7 @@ window.STEPS=STEPS;
 <script>
 {
 const STEPS=window.STEPS;const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;S.ext=S.ext||{};if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
+const KEY='sol-chem11-polar-zmw-v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.t=S.t||{};S.ex=S.ex||{};S.time=S.time||{};S.txt=S.txt||{};delete S.name;S.ext=S.ext||{};S.pr=S.pr||{ready:{},ziel:{}};if(window.MEBIS_ZW){S.zw=window.MEBIS_ZW}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -566,23 +576,20 @@ function bondType(a,b){const d=Math.round(Math.abs(EN[a]-EN[b])*10)/10;const m=M
 
 /* ---------- Navigation ---------- */
 function nav(cur){const done=s=>s.tasks.filter(isP).every(t=>S.t[t.id]&&S.t[t.id].done);
-  $('#nav').innerHTML=`<a href="#start" class="${cur==='start'?'on':''}">Start</a>`+STEPS.map(s=>`<a href="#${s.id}" class="${cur===s.id?'on':''}">${s.short} ${done(s)?'<span class="ck">✓</span>':''}</a>`).join('')+`<a href="#nachweis" class="${cur==='nachweis'?'on':''}">Lernnachweis</a>`;
+  $('#nav').innerHTML=`<a href="#start" class="${cur==='start'?'on':''}">Start</a>`+STEPS.map(s=>`<a href="#${s.id}" class="${cur===s.id?'on':''}">${s.short} ${done(s)?'<span class="ck">✓</span>':''}</a>`).join('')+`<a href="#praes" class="${cur==='praes'?'on':''}">Präsentationen</a><a href="#nachweis" class="${cur==='nachweis'?'on':''}">Lernnachweis</a>`;
   const P=allTasks().filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length;$('#pt').textContent=`${d} von ${P.length} Pflichtaufgaben erledigt`;$('#pb').style.width=(100*d/P.length)+'%';
   const a=$('#nav a.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 
 /* ---------- Startseite ---------- */
 function start(){return `
-<div class="card"><div class="kicker">Selbstorganisiertes Lernen · Chemie 11</div><h1 style="font-size:clamp(28px,5vw,44px)">Warum ist Wasser flüssig – und Kohlenstoffdioxid ein Gas?</h1>
+<div class="card intro"><span class="pill">Selbstorganisiertes Lernen · Chemie 11</span><h1 style="font-size:clamp(28px,5vw,44px)">Warum ist Wasser flüssig – und Kohlenstoffdioxid ein Gas?</h1>
 <img src="${window.HOOK1}" alt="Ein Glas Wasser und ein verschlossener, scheinbar leerer Kolben mit Kohlenstoffdioxid mit den Molekülmodellen von H₂O und CO₂ und der Frage, warum Wasser flüssig und Kohlenstoffdioxid gasförmig ist" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption>Abb. 1: Wasser ist bei Raumtemperatur flüssig, Kohlenstoffdioxid gasförmig (KI-generiert mit ChatGPT, bearbeitet; Monika Oster-Brandt)</figcaption>
-<p>In fünf Lernschritten finden Sie es selbst heraus: von der Elektronegativität über Dipolmoleküle bis zu den Kräften zwischen Molekülen.</p></div>
-<div class="card"><h2>So arbeiten Sie</h2><div class="txt" id="t0">${window.sayBtn('t0')}<p>Jeder Lernschritt beginnt mit einem <b>Input</b>: Text (auch zum Vorlesen 🔊), interaktive Abbildungen, Videos oder ein Versuch. Danach folgen <b>Aufgaben</b> in drei Niveaustufen:</p>
-<p><span class="badge p">★ Pflicht</span> Grundlagen &nbsp; <span class="badge p">★★ Pflicht</span> Anwenden &nbsp; <span class="badge w">★★★ Wahl</span> Vertiefung</p>
-<p>Die Pflichtaufgaben reichen zum Bestehen. Die Wahlaufgaben (★★★) brauchen Sie für höhere Notenpunkte. Am Ende jedes Lernschritts steht ein kurzes <b>Exit-Ticket</b>.</p>
-<p>Bei Auswahlaufgaben erhalten Sie nach einem Fehler einen Tipp und eine zweite Chance. Bei Erklär-Aufgaben schreiben Sie zuerst selbst und vergleichen dann mit dem <b>Erwartungshorizont</b>. Gestufte Hilfen, Satzbausteine und der Wortspeicher stehen direkt bei den Aufgaben.</p>
+<p class="lead">In fünf Lernschritten finden Sie es selbst heraus: von der Elektronegativität über Dipolmoleküle bis zu den Kräften zwischen Molekülen.</p></div>
+<div class="card sec sec-how"><div class="sechead">So arbeiten Sie</div><div class="txt" id="t0">${window.sayBtn('t0')}<p>Jeder Lernschritt ist gleich aufgebaut:</p><div class="how"><div style="--hc:#b45309"><b class="t"><i>1</i>Einstieg</b>Eine Frage oder ein Rätsel macht neugierig.</div><div style="--hc:#1d4ed8"><b class="t"><i>2</i>Wissen</b>Text (auch zum Vorlesen), interaktive Abbildungen, Videos oder ein Versuch.</div><div style="--hc:#6d28d9"><b class="t"><i>3</i>Aufgaben</b>in drei Niveaustufen:<span style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><span class="badge p">★/★★ Pflicht</span><span class="badge w">★★★ Wahl</span></span></div><div style="--hc:#0e7490"><b class="t"><i>4</i>Exit-Ticket</b>Kurze Fragen: Haben Sie das Wichtigste verstanden?</div></div><p><b>Pflichtaufgaben</b> reichen zum Bestehen, <b>Wahlaufgaben</b> (★★★) brauchen Sie für höhere Notenpunkte. Bei Auswahlaufgaben erhalten Sie nach einem Fehler einen Tipp und eine zweite Chance. Bei Erklär-Aufgaben schreiben Sie zuerst selbst und vergleichen dann mit dem <b>Erwartungshorizont</b>. Gestufte Hilfen, Satzbausteine und der Wortspeicher stehen direkt bei den Aufgaben.</p>
 ${window.MEBIS_ZW?'<p>Ihr Fortschritt wird in mebis gespeichert: Sie können am Schul-PC beginnen und am Handy weiterarbeiten. Ihre Lehrkraft sieht in mebis, wie viele Pflichtaufgaben Sie erledigt haben. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> mit Ihren Antworten und geben ihn in mebis ab.</p>':'<p>Ihr Fortschritt wird nur auf diesem Gerät gespeichert; Sie geben hier keinen Namen ein. Am Schluss erstellen Sie Ihren <b>Lernnachweis</b> und laden ihn in mebis hoch.</p>'}</div>
 ${window.MEBIS_ZW?'</div>':`<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" placeholder="z. B. 11S4" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label><label style="flex:0 1 200px">Zweig<br><select id="zw" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"><option value="">bitte wählen</option><option value="S"${S.zw==='S'?' selected':''}>Sozialwesen (S)</option><option value="U"${S.zw==='U'?' selected':''}>Gesundheit (U)</option><option value="T"${S.zw==='T'?' selected':''}>Technik (T)</option></select></label></div><p class="small">Der Zweig bestimmt, welche Aufgaben Sie sehen: Die Technikklassen haben laut Lehrplan eine zusätzliche Pflichtaufgabe.</p></div>`}
-<div class="card"><h2>Vorwissen-Check: Molekülbaukasten (EPA-Modell)</h2><p class="small">Für diese Einheit brauchen Sie die räumliche Gestalt von Molekülen aus dem EPA-Modell (Elektronenpaarabstoßungsmodell). Bauen Sie die Moleküle Schritt für Schritt und drehen Sie das Modell, um die Geometrie zu erkennen. Der Check zählt nicht für den Lernnachweis.</p><div id="vw"></div></div>
-<div class="card"><h2>Ihr Lernpfad</h2><p class="small" style="margin:0">Arbeiten Sie die Lernschritte der Reihe nach durch. Der Ring zeigt, wie viele Pflichtaufgaben Sie schon erledigt haben.</p><div class="lp">${STEPS.map((s,i)=>{const P=s.tasks.filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length,pc=Math.round(100*d/P.length),fin=d===P.length&&S.ex[s.id]!=null;const C=['#6a3fd1','#1565c0','#00796b','#c75000','#c2185b'][i%5],I=['EN','ΔEN','δ⁺ δ⁻','H···O','°C'][i%5];return `<a href="#${s.id}" style="--c:${C}">${fin?'<span class="fin">✓ geschafft</span>':''}<div class="top"><span class="num">${s.nr}</span>${fin?'':`<span class="ico" aria-hidden="true">${I}</span>`}</div><b>${s.title}</b><div class="bot"><span class="ring" style="--p:${pc}"><span>${pc}%</span></span><span>${d} von ${P.length} Pflichtaufgaben<br>Exit-Ticket: ${S.ex[s.id]!=null?S.ex[s.id]+'/3':'offen'}</span></div></a>`}).join('')}<a href="#nachweis" class="ln"><div class="top"><span class="num">✓</span></div><b>Lernnachweis</b><div class="bot"><span>Zum Schluss: Ergebnis zusammenstellen und in mebis abgeben</span></div></a></div></div>`}
+<div class="card sec sec-vw"><div class="sechead">Vorwissen-Check <span>Molekülbaukasten (EPA-Modell)</span></div><p class="small">Für diese Einheit brauchen Sie die räumliche Gestalt von Molekülen aus dem EPA-Modell (Elektronenpaarabstoßungsmodell). Bauen Sie die Moleküle Schritt für Schritt und drehen Sie das Modell, um die Geometrie zu erkennen. Der Check zählt nicht für den Lernnachweis.</p><div id="vw"></div></div>
+<div class="card"><h2>Ihr Lernpfad</h2><p class="small" style="margin:0">Arbeiten Sie die Lernschritte der Reihe nach durch. Der Ring zeigt, wie viele Pflichtaufgaben Sie schon erledigt haben.</p><div class="lp">${STEPS.map((s,i)=>{const P=s.tasks.filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length,pc=Math.round(100*d/P.length),fin=d===P.length&&S.ex[s.id]!=null;const C=['#6a3fd1','#1565c0','#00796b','#c75000','#c2185b'][i%5],I=['EN','ΔEN','δ⁺ δ⁻','H···O','°C'][i%5];return `<a href="#${s.id}" style="--c:${C}">${fin?'<span class="fin">✓ geschafft</span>':''}<div class="top"><span class="num">${s.nr}</span>${fin?'':`<span class="ico" aria-hidden="true">${I}</span>`}</div><b>${s.title}</b><div class="bot"><span class="ring" style="--p:${pc}"><span>${pc}%</span></span><span>${d} von ${P.length} Pflichtaufgaben<br>Exit-Ticket: ${S.ex[s.id]!=null?S.ex[s.id]+'/3':'offen'}</span></div></a>`}).join('')}<a href="#praes" style="--c:#9a3412"><div class="top"><span class="num">P</span></div><b>Kurzpräsentationen</b><div class="bot"><span>Termin 1 nach Lernschritt 2, Termin 2 nach Lernschritt 5: Karten vorbereiten und Ziel wählen</span></div></a><a href="#nachweis" class="ln"><div class="top"><span class="num">✓</span></div><b>Lernnachweis</b><div class="bot"><span>Zum Schluss: Ergebnis zusammenstellen und in mebis abgeben</span></div></a></div></div>`}
 /* ---------- Molekülbaukasten (Vorwissen-Check EPA-Modell) ---------- */
 const KIT=[
  {k:'H2O',f:'H₂O',n:'Wasser-Molekül',c:'O',lig:['H1','H1'],lp:2,arr:'tet',shape:'gewinkelt',ang:'104,5°',ex:'Am Sauerstoff-Atom liegen vier Elektronenpaare: zwei bindende und zwei freie. Sie ordnen sich tetraedrisch an. Da die freien Elektronenpaare „unsichtbar“ sind, ist das Molekül <b>gewinkelt</b>. Die freien Elektronenpaare beanspruchen mehr Platz und drücken die O–H-Bindungen zusammen: <b>104,5°</b> statt 109,5°.'},
@@ -698,7 +705,7 @@ function stepView(s){const P=s.tasks.filter(isP),W=s.tasks.filter(isW);let n=0;c
   <h2 class="grp p">Pflichtaufgaben <span class="small">★ Grundlagen · ★★ Anwenden – reichen zum Bestehen</span></h2>${P.map(t=>taskHTML(t,s,num(t))).join('')}
   ${W.length?`<h2 class="grp w">Wahlaufgaben <span class="small">★★★ Vertiefung – für höhere Notenpunkte</span></h2>${W.map(t=>taskHTML(t,s,num(t))).join('')}`:''}${nxt(3,'Weiter zum Exit-Ticket')}</section>
  <section class="ph" data-p="3"><div class="phhead">④ Exit-Ticket <span>Überprüfen Sie, was Sie gelernt haben.</span></div><div class="card" id="exit"><div class="kicker">Exit-Ticket</div><h2>${s.exitTxt?'Drei kurze Fragen und eine Erklärung':'Drei kurze Fragen zum Abschluss'}</h2><div id="exq"></div></div>
- <div class="row" style="justify-content:space-between">${s.nr>1?`<a class="btn ghost" href="#s${s.nr-1}">← Lernschritt ${s.nr-1}</a>`:'<span></span>'}${s.nr<5?`<a class="btn lime" href="#s${s.nr+1}">Lernschritt ${s.nr+1} →</a>`:'<a class="btn lime" href="#nachweis">Zum Lernnachweis →</a>'}</div></section>`}
+ <div class="row" style="justify-content:space-between">${s.nr>1?`<a class="btn ghost" href="#s${s.nr-1}">← Lernschritt ${s.nr-1}</a>`:'<span></span>'}${s.nr<5?`<a class="btn lime" href="#s${s.nr+1}">Lernschritt ${s.nr+1} →</a>`:'<a class="btn lime" href="#nachweis">Zum Lernnachweis →</a>'}</div>${s.id==='s2'||s.id==='s5'?`<div class="box pbox"><b class="h">Kurzpräsentation – ${s.id==='s2'?'Termin 1':'Termin 2'}</b>Nach diesem Lernschritt kommen die Karten ${s.id==='s2'?'P1–P4':'P1–P10'} in den Topf. Bereiten Sie alle Karten vor und wählen Sie Ihr Ziel. <a href="#praes">→ zu den Präsentationskarten</a></div>`:''}</section>`}
 function phaseSetup(s){const tmp=document.createElement('div');tmp.innerHTML=s.input();const kids=[...tmp.children];$('#inp0').append(kids[0]);kids.slice(1).forEach(k=>$('#inp1').append(k));
  const show=i=>{PH=i;$$('.ph').forEach(x=>x.hidden=+x.dataset.p!==i);$$('.phnav button').forEach(x=>x.setAttribute('aria-current',+x.dataset.ph===i?'step':'false'))};
  $$('.phnav button').forEach(b=>b.onclick=()=>{show(+b.dataset.ph);$('.phnav').scrollIntoView({block:'start',behavior:'smooth'})});
@@ -946,6 +953,40 @@ function initS5(){const SER={
  const resetV=()=>{$$('#lvm button').forEach(b=>b.setAttribute('aria-pressed','false'));lupd()};seg('lsm',resetV);seg('lst',resetV);seg('lvm',lupd);lupd()}
 
 /* ---------- Lernnachweis ---------- */
+/* ---------- Präsentationen ---------- */
+const PTERM=[{id:'T1',t:'Termin 1 – nach Lernschritt 2',k:4,info:'Karten P1–P4 im Topf'},{id:'T2',t:'Termin 2 – nach Lernschritt 5',k:10,info:'Karten P1–P10 im Topf'}];
+const PCARDS=[
+ ['P1','<b>Erklären Sie</b>, was die Elektronegativität angibt und wie sie sich innerhalb einer Periode und innerhalb einer Hauptgruppe ändert – mithilfe des Atombaus (Skizze: Ausschnitt aus dem PSE mit Pfeilen)!','s1','Lernschritt 1: Aufgaben 1.1–1.3'],
+ ['P2','<b>Erklären Sie</b> am Chlorwasserstoff-Molekül (HCl) die polare Atombindung: ΔEN berechnen, Strukturformel mit allen freien Elektronenpaaren zeichnen, Partialladungen kennzeichnen!','s2','Lernschritt 2: Merkkasten, Aufgaben 2.2–2.5'],
+ ['P3','<b>Vergleichen Sie</b> unpolare Atombindung, polare Atombindung und Ionenbindung – jeweils mit einem Beispiel und der ΔEN-Rechnung!','s2','Lernschritt 2: Merkkasten, Aufgabe 2.2'],
+ ['P4','<b>Zeichnen Sie</b> die Strukturformel des Wasser-Moleküls mit allen freien Elektronenpaaren und Partialladungen! <b>Erklären Sie</b>, warum die O–H-Bindungen polar sind!','s2','Lernschritt 2: Aufgaben 2.4 und 2.5'],
+ ['P5','<b>Erklären Sie</b> mithilfe von Raumformeln, warum das Wasser-Molekül ein Dipolmolekül ist, das Kohlenstoffdioxid-Molekül aber nicht!','s3','Lernschritt 3: Molekül-Viewer, Aufgaben 3.1–3.3'],
+ ['P6','<b>Erklären Sie</b> an einer Skizze auf Teilchenebene, warum ein Wasserstrahl von einem geladenen Stab abgelenkt wird, ein Heptan-Strahl dagegen nicht!','s3','Lernschritt 3: Versuch, Simulation, Aufgabe zum Wasserstrahl'],
+ ['P7','<b>Vergleichen Sie</b> London-Dispersions-Wechselwirkungen, Dipol-Dipol-Wechselwirkungen und Wasserstoffbrücken – jeweils mit einem Beispiel und einer Skizze!','s4','Lernschritt 4: Input und Aufgaben'],
+ ['P8','<b>Erklären Sie</b> an einer Skizze, wie Wasserstoffbrücken zwischen Wasser-Molekülen entstehen! <b>Zeigen Sie</b>, dass ein Wasser-Molekül mehrere Wasserstoffbrücken ausbilden kann!','s4','Lernschritt 4: Abbildung Wasserstoffbrücken, Aufgaben'],
+ ['P9','<b>Erklären Sie</b> die unterschiedlichen Siedetemperaturen der Halogene (F₂ bis I₂) oder der Alkane mit zunehmender Kettenlänge!','s5','Lernschritt 5: Aufgaben zu Siedetemperaturen'],
+ ['P10','<b>Erklären Sie</b> mit der Regel „Ähnliches löst sich in Ähnlichem“, warum sich Methanol gut in Wasser löst, Hexan-1-ol dagegen kaum – mit Skizze auf Teilchenebene!','s5','Lernschritt 5: Aufgaben zur Löslichkeit']];
+function praes(){S.pr=S.pr||{ready:{},ziel:{}};const P=S.pr;
+ const stufen=[['★','Karte frei vortragen mit Skizze (wiedergeben, beschreiben)','bis 6 Punkte'],['★★','zusätzlich eine Rückfrage zur Karte: anwenden, erklären, begründen','bis 9 Punkte'],['★★★','zusätzlich eine Frage zu einer ★★★-Wahlaufgabe der Lernschritte im Kartentopf','10 bis 12 Punkte'],['★★★+','zusätzlich eine zweite ★★★-Frage – für alle, die bis dahin sehr gut waren','13 bis 15 Punkte']];
+ return `<div class="card intro" style="background:linear-gradient(135deg,#7c2d12,#b45309 60%,#a16207)"><span class="pill">Mündliche Leistung</span><h1 style="font-size:clamp(28px,4.5vw,40px)">Kurzpräsentationen</h1><p class="lead">Wer eine Kurzpräsentation hält, erhält dafür eine zusätzliche mündliche Note. Bereiten Sie sich auf alle Karten vor, die zum Termin im Topf liegen.</p></div>
+ <div class="card sec sec-how"><div class="sechead">So laufen die Kurzpräsentationen ab</div><div class="txt">
+ <p>▸ <b>Wer präsentiert, legt die Lehrkraft fest.</b> Sie können sich auch freiwillig melden – sprechen Sie das vorher mit Ihrer Lehrkraft ab (z. B. über die Anmeldung im mebis-Kurs). Es präsentieren nicht alle.</p>
+ <p>▸ <b>Die Karte wird ausgelost.</b> Im Kartentopf liegen alle Karten der Lernschritte, die bis zum Termin bearbeitet sein sollen. Gezogene Karten kommen zurück in den Topf. Bereiten Sie deshalb immer <b>alle Karten</b> vor, die im Topf liegen.</p>
+ <p>▸ Nach dem Ziehen der Karte fertigen Sie zuerst Ihre <b>Skizze</b> an der Tafel oder unter der Dokumentenkamera an. Danach präsentieren Sie <b>3 bis 5 Minuten frei</b> (reine Vortragszeit, keine Folien). Anschließend folgen <b>Rückfragen</b> – wie viele und wie schwierige, hängt von Ihrem Ziel ab.</p></div></div>
+ <div class="card"><h2>So entsteht Ihre Note: vier Stufen</h2><div class="scroll"><table class="t"><thead><tr><th>Stufe</th><th>Was Sie zeigen</th><th>Erreichbar</th></tr></thead><tbody>${stufen.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td class="n">${s[2]}</td></tr>`).join('')}</tbody></table></div>
+ <p>▸ Die Stufen bauen aufeinander auf. Wer eine Stufe nicht schafft, behält die Punkte der Stufe darunter – ein Versuch auf der höheren Stufe zieht die Note nicht nach unten.</p>
+ <p>▸ Wer <b>10 Punkte oder mehr</b> möchte, muss die <b>★★★-Wahlaufgaben</b> der Lernschritte im Topf bearbeitet haben und erklären können.</p>
+ <p>▸ <b>Wenn Sie nicht weiterkommen:</b> Die Lehrkraft kann Ihnen helfen. Ein Denkanstoß (Hilfe 1) kostet 1 Punkt, eine Skizzenvorlage (Hilfe 2) kostet 2 weitere Punkte. Mit beiden Hilfen sind höchstens 6 Punkte erreichbar; Rückfragen bleiben möglich.</p>
+ <p>▸ Innerhalb jeder Stufe zählen: fachliche Richtigkeit (50 %), Fachsprache (20 %), Skizze (15 %), freier Vortrag und Antworten auf Rückfragen (15 %).</p></div>
+ <div class="card sec sec-vw"><div class="sechead">Mein Ziel <span>vor jedem Termin auswählen – sieht nur Ihre Lehrkraft</span></div>
+ <p class="small">Das Ziel ist eine Mindeststufe, keine Obergrenze: Läuft es gut, dürfen Sie in der Präsentation jederzeit die nächste Stufe verlangen.${window.MEBIS_ZW?' Ihre Auswahl wird an mebis übertragen.':''}</p>
+ ${PTERM.map(T=>`<div class="arow" style="grid-template-columns:1fr auto"><div><b>${T.t}</b><div class="small">${T.info} · Termin gibt Ihre Lehrkraft bekannt</div></div><div class="seg pz" data-t="${T.id}">${['★','★★','★★★','★★★+'].map(z=>`<button aria-pressed="${P.ziel[T.id]===z}" data-v="${z}">${z}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="card"><h2>Alle Präsentationskarten</h2><p class="small">Die Spalte „Grundlage“ führt direkt zum passenden Lernschritt. Haken Sie ab, welche Karten Sie sicher vortragen können.</p>
+ ${PTERM.map((T,ti)=>`<h3 style="margin:14px 0 6px">${ti===0?'Termin 1: Karten P1–P4':'Termin 2: zusätzlich Karten P5–P10'}</h3>`+PCARDS.slice(ti===0?0:4,T.k).map(c=>`<div class="pcard"><div class="pk">${c[0]}</div><div><div>${c[1]}</div><div class="small" style="margin-top:4px">Grundlage: <a href="#${c[2]}">${c[3]}</a></div></div><label class="pready"><input type="checkbox" data-c="${c[0]}" ${P.ready[c[0]]?'checked':''}> bereit</label></div>`).join('')).join('')}
+ <p class="small" style="margin-top:10px"><span id="prn">${Object.values(P.ready).filter(Boolean).length}</span> von ${PCARDS.length} Karten als „bereit“ markiert.</p></div>`}
+function initPraes(){const P=S.pr;$$('.pz').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;P.ziel[g.dataset.t]=b.dataset.v;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
+ $$('.pready input').forEach(c=>c.onchange=()=>{P.ready[c.dataset.c]=c.checked;save();const n=$('#prn');if(n)n.textContent=Object.values(P.ready).filter(Boolean).length})}
+
 function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let tx=`LERNNACHWEIS – SOL Chemie 11: Polare Atombindung und zwischenmolekulare Wechselwirkungen\n${window.MEBIS_ZW?'':`Klasse: ${S.kl||'–'}\n`}Datum: ${ds}\n`;
  let html='';const rep=[];
  STEPS.forEach(s=>{const P=s.tasks.filter(isP),W=s.tasks.filter(isW);const pd=P.filter(t=>S.t[t.id]&&S.t[t.id].done),wd=W.filter(t=>S.t[t.id]&&S.t[t.id].done);const first=pd.concat(wd).filter(t=>S.t[t.id].first).length;const min=Math.round((S.time[s.id]||0)/60000);
@@ -974,6 +1015,7 @@ function bindName(){const z=$('#zw');if(z)z.onchange=()=>{S.zw=z.value;save();na
 function route(){track();try{speechSynthesis.cancel()}catch(e){}const h=location.hash.slice(1)||'start';const s=STEPS.find(x=>x.id===h);const app=$('#app');
  if(s){curStep=s.id;app.innerHTML=stepView(s);phaseSetup(s);tabs();({s1:initS1,s2:initS2,s3:initS3,s4:initS4,s5:initS5})[s.id]();s.tasks.filter(vis).forEach(renderTask);exitTicket(s);nav(s.id)}
  else if(h==='nachweis'){curStep=null;app.innerHTML=proof();initProof();bindName();nav('nachweis')}
+ else if(h==='praes'){curStep=null;app.innerHTML=praes();initPraes();nav('praes')}
  else{curStep=null;app.innerHTML=start();bindName();nav('start');
   kit()}
  window.scrollTo(0,0)}
