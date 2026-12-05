@@ -748,17 +748,29 @@ function initS2(){const opts=['H','C','N','O','F','Cl','Br','I','S','Na','K','Mg
 function initS3(){
  /* Simulation Wasserstrahl */
  const draw=()=>{const L=val('liq'),R=val('rod');const def=L==='w'&&R!=='0';const ex=def?44:0;
-  const mini=(rot)=>{let s='';[[0,-58],[0,58]].forEach(([x,y],k)=>{const w=window.waterM(x-12,y,rot+(k?6:-6));s+=window.bodyM(w,{})});return s};
-  let zoom='';if(L==='w'){const rot=R==='-'?-90:R==='+'?90:[20,-60,140][0];zoom=`<g transform="translate(310,165) scale(.68)" style="color:var(--ink)">${R==='0'?(()=>{let s='';[[-15,-60,30],[15,60,-110]].forEach(([x,y,r])=>s+=window.bodyM(window.waterM(x,y,r),{}));return s})():mini(rot)}</g>`}
-  else zoom=`<g transform="translate(310,170)">${[-50,0,50].map((y,k)=>`<path d="M-34 ${y} l12 -8 l12 8 l12 -8 l12 8 l12 -8" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(${[15,-25,40][k]} 0 ${y})"/>`).join('')}</g>`;
   const rc=R==='-'?'var(--dm)':R==='+'?'var(--dp)':'var(--mut)';
-  $('#simsvg').innerHTML=`<svg viewBox="0 0 400 330" width="100%" role="img" aria-label="Simulation Strahlablenkung"><rect x="90" y="6" width="22" height="70" rx="3" fill="${L==='w'?'#9fd3ff':'#f3e6a2'}" stroke="currentColor"/><path d="M95 76 L107 76 L101 92 Z" fill="currentColor"/>
+  /* Teilchenebene: Ausschnitt am Strahlrand, Stab rechts */
+  const S=.62,cols=[-46,14],rows=[-50,50];let inner='';
+  if(R!=='0')inner+=`<rect x="66" y="-120" width="60" height="240" fill="${rc}" opacity=".9"/>`+[-80,-40,0,40,80].map(y=>`<text x="84" y="${y+7}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">${R==='-'?'−':'+'}</text>`).join('');
+  if(L==='w'){const base=R==='-'?-90:R==='+'?90:null,rnd=[[35,-150],[160,-20],[-100,45]],jit=[[-30,26,-36],[6,-5,4]];
+   cols.forEach((x,ci)=>rows.forEach((y,ri)=>{const rot=base===null?rnd[ri][ci]:base+jit[ci][ri];const w=window.waterM(0,0,rot);
+    const hd=(90+rot)*Math.PI/180,ux=Math.cos(hd),uy=Math.sin(hd);
+    w.atoms[0].lp=[];w.atoms[0].d='-';w.atoms[0].dp=[-ux*30,-uy*30];[1,2].forEach(k=>{const at=w.atoms[k],vx=at.x,vy=at.y,l=Math.hypot(vx,vy);at.d='+';at.dp=[vx/l*22,vy/l*22]});
+    inner+=`<g transform="translate(${x} ${y-6}) scale(${S})">${window.bodyM(w,{d:true})}</g>`}));
+   if(R!=='0')inner+=rows.map(y=>`<line x1="${R==='-'?54:50}" y1="${y-6}" x2="64" y2="${y-6}" stroke="${rc}" stroke-width="2.5" stroke-dasharray="3 3"/>`).join('')}
+  else{const rots=[[20,-35],[-50,15],[70,-65]];cols.forEach((x,ci)=>rows.forEach((y,ri)=>{const r=rots[ri][ci];let pts=[];for(let k=0;k<7;k++)pts.push([(k-3)*9,(k%2?-4:4)]);
+    inner+=`<g transform="translate(${x} ${y}) rotate(${r})"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.6" fill="#6b7278" stroke="currentColor" stroke-width="1"/>`).join('')}</g>`}))}
+  const cap=L==='w'?(R==='0'?['Wasser-Moleküle sind Dipole –','ohne Stab ungeordnet']:R==='-'?['δ+-Enden (H-Atome) zeigen','zum Stab → Anziehung']:['δ−-Enden (O-Atome) zeigen','zum Stab → Anziehung']):['Heptan-Moleküle: keine','Partialladungen → keine Ausrichtung'];
+  $('#simsvg').innerHTML=`<svg viewBox="0 0 470 340" width="100%" role="img" aria-label="Simulation Strahlablenkung mit Teilchenebene"><defs><clipPath id="zc"><circle cx="0" cy="0" r="106"/></clipPath></defs>
+  <rect x="90" y="6" width="22" height="70" rx="3" fill="${L==='w'?'#9fd3ff':'#f3e6a2'}" stroke="currentColor"/><path d="M95 76 L107 76 L101 92 Z" fill="currentColor"/>
   <path class="stream" d="M101 92 Q ${101+ex*0.3} 190 ${101+ex} 300" fill="none" stroke="${L==='w'?'#3a8fd8':'#c9a400'}" stroke-width="4"/>
   <rect x="${130}" y="150" width="90" height="16" rx="8" fill="${rc}" transform="rotate(-20 175 158)"/>${R!=='0'?`<text x="175" y="140" text-anchor="middle" class="lb" fill="${rc}">${R==='-'?'− − − −':'+ + + +'}</text>`:''}
   <rect x="60" y="300" width="90" height="22" rx="4" fill="none" stroke="currentColor"/>
-  <circle cx="310" cy="170" r="88" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${zoom}<text x="310" y="275" text-anchor="middle" class="sm">Teilchenebene (Ausschnitt)</text>
+  <circle cx="${101+ex*0.62}" cy="214" r="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${114+ex*0.62}" y1="210" x2="243" y2="185" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <g transform="translate(352,160)" style="color:var(--ink)"><circle r="106" fill="var(--card)"/><g clip-path="url(#zc)">${inner}</g><circle r="106" fill="none" stroke="var(--line)" stroke-width="2.5"/></g>
+  <text x="352" y="286" text-anchor="middle" class="sm">Teilchenebene (Ausschnitt)</text><text x="352" y="306" text-anchor="middle" class="sm" style="font-weight:700">${cap[0]}</text><text x="352" y="324" text-anchor="middle" class="sm" style="font-weight:700">${cap[1]}</text>
 </svg>`;
-  $('#simtxt').innerHTML=L==='h'?(R==='0'?'Der Heptan-Strahl fließt senkrecht nach unten.':'<b>Beobachtung:</b> Der Heptan-Strahl wird <b>nicht</b> abgelenkt. Heptan-Moleküle enthalten nur (nahezu) unpolare C–C- und C–H-Bindungen.'):(R==='0'?'Der Wasserstrahl fließt senkrecht nach unten. Die Wasser-Moleküle sind ungeordnet.':`<b>Beobachtung:</b> Der Wasserstrahl wird zum Stab hin abgelenkt. Im Ausschnitt richten sich die Wasser-Moleküle mit ${R==='-'?'den H-Atomen (δ+)':'dem O-Atom (δ−)'} zum Stab aus.${R==='+'?' Auch ein positiv geladener Stab zieht den Strahl an – Wasser ist nicht geladen!':''}`)};
+  $('#simtxt').innerHTML=L==='h'?(R==='0'?'Der Heptan-Strahl fließt senkrecht nach unten.':'<b>Beobachtung:</b> Der Heptan-Strahl wird <b>nicht</b> abgelenkt. Heptan-Moleküle enthalten nur (nahezu) unpolare C–C- und C–H-Bindungen.'):(R==='0'?'Der Wasserstrahl fließt senkrecht nach unten. Die Wasser-Moleküle sind ungeordnet.':`<b>Beobachtung:</b> Der Wasserstrahl wird zum Stab hin abgelenkt. Im Ausschnitt richten sich die Wasser-Moleküle (Dipole) mit ${R==='-'?'den H-Atomen (δ+)':'dem O-Atom (δ−)'} zum Stab aus. Diese Enden werden vom ${R==='-'?'negativ':'positiv'} geladenen Stab angezogen. Die gleichnamig geladenen Enden zeigen vom Stab weg und sind weiter entfernt – deshalb überwiegt die Anziehung.${R==='+'?' Auch ein positiv geladener Stab zieht den Strahl an – Wasser ist nicht geladen!':''}`)};
  seg('liq',draw);seg('rod',draw);draw();
  /* Molekül-Viewer */
  const keys=['H2O','CO2','NH3','CH4','CCl4','CH2Cl2','HCl','CH2O'];let cur='H2O';const M=window.MOLS;
