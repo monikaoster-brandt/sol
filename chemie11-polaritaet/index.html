@@ -218,6 +218,15 @@ ul.goals{margin:4px 0 0;padding-left:20px}ul.goals li{margin:3px 0}
 
 @media print{body.printho *{visibility:hidden}body.printho .ho,body.printho .ho *{visibility:visible}body.printho .ho{position:absolute;left:0;top:0;margin:0;box-shadow:none;width:100%;max-width:none;padding:0}@page{size:A4;margin:14mm}body.printho .ho h3{break-after:avoid}body.printho .hot,body.printho .hom,body.printho .hof{break-inside:avoid}}
 .lstep{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 10px}.lstep li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--card));font-size:13px;color:var(--mut)}.lstep li span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);font-weight:800;font-size:12px}.lstep li.on{background:#1d4ed8;color:#fff;font-weight:700}.lstep li.on span{background:#fff;color:#1d4ed8;border-color:#fff}.lstep li.dn{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}.lstep li.dn span{background:var(--ok);color:#fff;border-color:var(--ok)}.lstep li.sk{opacity:.55;text-decoration:line-through}.lsh{margin:0 0 6px;font-size:19px}.lgo{font-size:16px;padding:10px 16px}
+.kit2 .kit-model{order:-1}
+@media(max-width:760px){.lab2 .kit-model svg{max-height:27vh!important;width:auto!important;margin:0 auto;display:block}.lab2 .kit-model .small,.lab2 .kit-model p{font-size:12.5px!important;margin:2px 0!important}
+.lab2 .kit-ctl2 .kr{grid-template-columns:86px 1fr}.lab2 .kit-ctl2 .seg button{padding:3px 8px;min-height:36px}.lab2 .row .btn{padding:8px 12px}}
+.lstep{display:flex!important;flex-wrap:nowrap;gap:4px;align-items:center;padding:0;margin:6px 0 4px;list-style:none;overflow:hidden}
+.lstep li{font-size:0!important;padding:0!important;background:none!important;border:0!important;flex:0 0 auto;display:flex;align-items:center}
+.lstep li+li::before{content:"";display:block;width:14px;height:2px;background:var(--line);margin-right:4px}
+.lstep li span{font-size:14px!important}
+.lsh{font-size:17px!important;margin:4px 0!important}
+.kit-ctl2 .seg select{flex:1 1 auto}
 .kit2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
 .kit2 .kit-model{position:sticky;top:8px}
 .kit-ctl2 .kr{display:grid;grid-template-columns:124px 1fr;align-items:center;gap:6px;margin:0 0 6px}
@@ -1131,13 +1140,14 @@ function initS4(){tabs();
   /* ---- Phase 1: Raumformel bauen ---- */
   const p1=()=>{const b=L.b;curOpt={};
    const segH=(f,opts,val)=>`<div class="seg" data-f="${f}">${opts.map(o=>`<button aria-pressed="${val===o[0]}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
-   el.innerHTML=head(1)+`<p style="margin:0 0 8px"><b>Bauen Sie</b> die Raumformel eines ${MN[cur]}-Moleküls <b>und bestimmen Sie</b> seine Molekülgestalt!</p><p class="small" style="margin:0 0 8px">Gehen Sie die Felder 1 bis 4 der Reihe nach durch. Klicken Sie dann auf <b>„Prüfen und weiter“</b>.</p>
-   <div class="kit-grid"><div class="kit-ctl">
-    <div class="kst"><b>1 Atom in der Mitte</b><span class="small" style="display:block">Bei zweiatomigen Molekülen: das Atom, das nicht H ist.</span>${segH('c',['C','N','O','F','Cl','Br'].map(x=>[x,x]),b.c)}</div>
-    <div class="kst"><b>2 Bindungspartner</b><div class="seg" data-f="add">${Object.entries(LIGL).map(([v,t])=>`<button data-v="${v}">+ ${t}</button>`).join('')}</div><div class="kit-lig">${b.lig.length?b.lig.map((l,i)=>`<span class="chip">${LIGL[l]}<button data-del="${i}" aria-label="entfernen">✕</button></span>`).join(''):'<span class="small">noch keine</span>'}</div></div>
-    <div class="kst"><b>3 Freie Elektronenpaare am mittleren Atom</b><div class="row" style="align-items:center;margin:4px 0"><button class="btn ghost" data-lp="-1" aria-label="weniger">−</button><b style="font-size:22px;min-width:28px;text-align:center">${b.lp}</b><button class="btn ghost" data-lp="1" aria-label="mehr">+</button></div></div>
-    <div class="kst"><b>4 Molekülgestalt</b><select data-f="shape" aria-label="Molekülgestalt" style="margin-top:4px"><option value="">Gestalt …</option>${SHAPES.map(s=>`<option${b.shape===s?' selected':''}>${s}</option>`).join('')}</select></div>
-    <div class="row"><button class="btn lime lgo" id="lchk">Prüfen und weiter zu Schritt 2 →</button>${L.hn<3?`<button class="btn ghost" id="lh">Hilfe ${L.hn+1}</button>`:''}<button class="btn ghost" id="lres">Neu</button></div>
+   el.innerHTML=head(1)+`<p style="margin:0 0 8px"><b>Bauen Sie</b> die Raumformel eines ${MN[cur]}-Moleküls <b>und bestimmen Sie</b> seine Molekülgestalt!</p>
+   <div class="kit2 lab2"><div class="kit-ctl kit-ctl2">
+    <div class="kr"><span class="kl"><i>1</i>Mitte</span>${segH('c',['C','N','O','F','Cl','Br'].map(x=>[x,x]),b.c)}</div>
+    <div class="kr"><span class="kl"><i>2</i>Partner</span><div class="seg" data-f="add">${Object.entries(LIGL).map(([v,t])=>`<button data-v="${v}" title="${t}">+ ${t.replace(/ ?\(Einfachbindung\)/,' –').replace(/ ?\(Doppelbindung\)/,' =')}</button>`).join('')}</div></div>
+    <div class="kr kr-lig"><span class="kl"></span><div class="kit-lig">${b.lig.length?b.lig.map((l,i)=>`<span class="chip">${LIGL[l]}<button data-del="${i}" aria-label="entfernen">✕</button></span>`).join(''):'<span class="small">– Einfachbindung · = Doppelbindung</span>'}</div></div>
+    <div class="kr"><span class="kl"><i>3</i>freie EP</span><div class="seg"><button data-lp="-1" aria-label="ein freies Elektronenpaar weniger">−</button><b class="kn">${b.lp}</b><button data-lp="1" aria-label="ein freies Elektronenpaar mehr">+</button></div></div>
+    <div class="kr"><span class="kl"><i>4</i>Gestalt</span><div class="seg"><select data-f="shape" aria-label="Molekülgestalt"><option value="">Gestalt …</option>${SHAPES.map(s=>`<option${b.shape===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+    <div class="row"><button class="btn lime lgo" id="lchk">Prüfen und weiter →</button>${L.hn<3?`<button class="btn ghost" id="lh">Hilfe ${L.hn+1}</button>`:''}<button class="btn ghost" id="lres">Neu</button></div>
     ${L.hn>=1?`<div class="fb show neu" style="margin-top:6px"><b>Hilfe 1:</b> ${gh[0]}</div>`:''}${L.hn>=2?`<div class="fb show neu" style="margin-top:6px"><b>Hilfe 2:</b> ${gh[1]}</div>`:''}${L.hn>=3?`<div class="fb show neu" style="margin-top:6px"><b>Hilfe 3:</b> Das Modell wurde für Sie fertig gebaut. Drehen Sie es und vergleichen Sie es mit Ihrer Überlegung.</div>`:''}
     <div id="lfb"></div></div>${model({})}</div>
     <p class="small" style="margin:6px 0 0">Hinweis: Im Modell sind nur die freien Elektronenpaare am mittleren Atom als gelbe Keulen dargestellt.</p>`;
@@ -1159,7 +1169,7 @@ function initS4(){tabs();
   /* ---- Phase 2: Partialladungen ---- */
   const p2=()=>{curOpt={pick:1,q:L.q};const tr=truth(L.b);
    el.innerHTML=head(2)+`<p style="margin:0 0 8px"><b>Ordnen Sie</b> jedem Atom eine Partialladung <b>zu</b>! Wählen Sie „keine“, wenn das Atom keine Partialladung trägt.</p>
-   <div class="kit-grid"><div class="kit-ctl"><div class="dd-chips" id="lch" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${[['+','δ+'],['-','δ−'],['','keine']].map(([v,t])=>`<button class="ddc${v===''?' ddx':''}${L.sel===v?' sel':''}" data-v="${v}" style="touch-action:none">${t}</button>`).join('')}</div>
+   <div class="kit2 lab2"><div class="kit-ctl"><div class="dd-chips" id="lch" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${[['+','δ+'],['-','δ−'],['','keine']].map(([v,t])=>`<button class="ddc${v===''?' ddx':''}${L.sel===v?' sel':''}" data-v="${v}" style="touch-action:none">${t}</button>`).join('')}</div>
    <p class="small" style="margin:0 0 8px">Ziehen Sie eine Karte auf ein Atom – oder tippen Sie erst auf eine Karte und dann auf das Atom. Wenn jedes Atom eine Karte hat: <b>„Prüfen und weiter“</b>.</p>
    <div class="row"><button class="btn lime lgo" id="lchk">Prüfen und weiter zu Schritt 3 →</button><button class="btn ghost" id="lh">Hilfe</button>${L.tries>=2?'<button class="btn ghost" id="lsol">Lösung zeigen</button>':''}</div><div id="lfb"></div></div>${model(curOpt)}</div>`;
    const assign=ai=>{if(L.sel===null)return fbx('','Wählen Sie zuerst eine Karte (δ+, δ− oder keine).');L.q[ai]=L.sel;redraw()};
@@ -1177,7 +1187,7 @@ function initS4(){tabs();
   /* ---- Phase 3: Ladungsschwerpunkte ---- */
   const p3=()=>{const c=centers(L.b,L.q);curOpt={q:L.q,cen:L.cen?c:null};const same=c.p&&c.n&&c.p.every((v,j)=>Math.abs(v-c.n[j])<.05);
    el.innerHTML=head(3)+`<p style="margin:0 0 8px"><b>Entscheiden Sie</b>, ob der positive und der negative Ladungsschwerpunkt zusammenfallen! Drehen Sie dazu das Modell.</p>
-   <div class="kit-grid"><div class="kit-ctl"><div class="row"><button class="btn sm" data-s="1">Sie fallen zusammen.</button><button class="btn sm" data-s="0">Sie fallen nicht zusammen.</button></div><div class="row" style="margin-top:6px"><button class="btn ghost" id="lh">${L.cen?'Ladungsschwerpunkte ausblenden':'Hilfe: Ladungsschwerpunkte einblenden'}</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
+   <div class="kit2 lab2"><div class="kit-ctl"><div class="row"><button class="btn sm" data-s="1">Sie fallen zusammen.</button><button class="btn sm" data-s="0">Sie fallen nicht zusammen.</button></div><div class="row" style="margin-top:6px"><button class="btn ghost" id="lh">${L.cen?'Ladungsschwerpunkte ausblenden':'Hilfe: Ladungsschwerpunkte einblenden'}</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
    bindRot(null);
    $('#lh',el).onclick=()=>{L.cen=!L.cen;p3();if(L.cen)fbx('','⊕ (rot) ist der positive, ⊖ (blau) der negative Ladungsschwerpunkt. Er liegt in der Mitte aller positiven bzw. aller negativen Partialladungen.')};
    $$('[data-s]',el).forEach(x=>x.onclick=()=>{const a=x.dataset.s==='1';if(a!==same){L.cen=true;p3();return fbx('bad','Schauen Sie sich die eingeblendeten Ladungsschwerpunkte an: ⊕ liegt in der Mitte der positiven, ⊖ in der Mitte der negativen Partialladungen.')}
@@ -1185,7 +1195,7 @@ function initS4(){tabs();
   /* ---- Schritt 4: Dipolmolekül? ---- */
   const pD=(dip,noq)=>{const c=centers(L.b,L.q);curOpt={q:L.q,cen:noq?null:c};const sk=noq?[3]:[];
    el.innerHTML=head(4,sk)+`<div class="fb show ok" style="margin:0 0 8px">✓ ${noq?'Richtig zugeordnet: Alle Bindungen sind (nahezu) unpolar – kein Atom trägt eine Partialladung. Schritt 3 entfällt deshalb.':dip?'Richtig: Die Ladungsschwerpunkte fallen <b>nicht</b> zusammen.':'Richtig: Die Ladungsschwerpunkte fallen zusammen.'}</div><p style="margin:0 0 8px"><b>Entscheiden Sie</b>, ob das ${MN[cur]}-Molekül ein Dipolmolekül ist!</p>
-   <div class="kit-grid"><div class="kit-ctl"><div class="row"><button class="btn sm" data-d="1">Dipolmolekül</button><button class="btn sm" data-d="0">kein Dipolmolekül</button><button class="btn ghost" id="lh">Hilfe</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
+   <div class="kit2 lab2"><div class="kit-ctl"><div class="row"><button class="btn sm" data-d="1">Dipolmolekül</button><button class="btn sm" data-d="0">kein Dipolmolekül</button><button class="btn ghost" id="lh">Hilfe</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
    bindRot(null);
    $('#lh',el).onclick=()=>fbx('','Ein Molekül ist ein <b>Dipolmolekül</b>, wenn es polare Atombindungen enthält <b>und</b> der positive und der negative Ladungsschwerpunkt <b>nicht</b> zusammenfallen.');
    $$('[data-d]',el).forEach(x=>x.onclick=()=>{const a=x.dataset.d==='1';if(a!==dip)return fbx('bad',noq?'Ohne Partialladungen gibt es keine Ladungsschwerpunkte – kann das Molekül dann ein Dipol sein?':dip?'Die Ladungsschwerpunkte fallen nicht zusammen. Lesen Sie die Hilfe: Was bedeutet das?':'Das Molekül enthält zwar polare Bindungen, aber die Ladungsschwerpunkte fallen zusammen. Lesen Sie die Hilfe.');
@@ -1194,7 +1204,7 @@ function initS4(){tabs();
   /* ---- Schritt 5: Wasserstoffbrücken ---- */
   const p4=()=>{const c=centers(L.b,L.q);curOpt={q:L.q,cen:c,dip:1};const hb=T.lig.includes('H1')&&['N','O','F'].includes(T.c);
    el.innerHTML=head(5)+`<div class="fb show ok" style="margin:0 0 8px">✓ Richtig: Das ${MN[cur]}-Molekül ist ein <b>Dipolmolekül</b>. Wie ein Stabmagnet hat es ein positives (+) und ein negatives (−) Ende – im Modell als Stab eingezeichnet.</div><p style="margin:0 0 8px"><b>Entscheiden Sie</b>, ob im Molekül ein H-Atom an ein N-, O- oder F-Atom gebunden ist!</p>
-   <div class="kit-grid"><div class="kit-ctl"><div class="row"><button class="btn sm" data-a="1">Ja</button><button class="btn sm" data-a="0">Nein</button><button class="btn ghost" id="lh">Hilfe</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
+   <div class="kit2 lab2"><div class="kit-ctl"><div class="row"><button class="btn sm" data-a="1">Ja</button><button class="btn sm" data-a="0">Nein</button><button class="btn ghost" id="lh">Hilfe</button></div><div id="lfb"></div></div>${model(curOpt)}</div>`;
    bindRot(null);
    $('#lh',el).onclick=()=>fbx('','Schauen Sie im Modell nach, mit welchem Atom jedes H-Atom über einen Stab verbunden ist. Nur wenn ein H-Atom <b>direkt</b> an ein N-, O- oder F-Atom gebunden ist, sind Wasserstoffbrücken möglich.');
    $$('[data-a]',el).forEach(x=>x.onclick=()=>{const a=x.dataset.a==='1';if(a!==hb)return fbx('bad',hb?'Schauen Sie noch einmal: Mit welchem Atom sind die H-Atome verbunden?':`Die H-Atome sind ${T.lig.includes('H1')?`an das ${T.c}-Atom`:'gar nicht vorhanden'} gebunden – ${T.c} gehört nicht zu N, O oder F.`);
