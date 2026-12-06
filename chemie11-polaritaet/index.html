@@ -188,6 +188,17 @@ ul.goals{margin:4px 0 0;padding-left:20px}ul.goals li{margin:3px 0}
 .path a.fin{border-color:var(--ok)}
 .kit-tabs{display:flex;flex-wrap:wrap;gap:6px}.kit-tabs .kt{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:600}
 .kit-tabs .kt.on{background:var(--grey);color:var(--card);border-color:var(--grey)}
+.hochk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;cursor:pointer}.hochk input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.ho{background:#fff;color:#111;max-width:210mm;margin:14px auto;padding:14mm 14mm 10mm;box-shadow:0 2px 14px rgba(0,0,0,.15);border-radius:4px;font-size:11pt;line-height:1.45;text-align:justify;hyphens:manual}
+.ho h3{font-size:13pt;margin:12px 0 4px;color:#1d4ed8;text-align:left}.ho p{margin:4px 0}.ho .small{font-size:9.5pt;color:#444}
+.hohead{display:flex;gap:12px;align-items:center;border-bottom:2px solid #1d4ed8;padding-bottom:6px;margin-bottom:8px}.hohead img{height:44px}.hok{font-size:9pt;color:#555}.hot1{font-size:16pt;font-weight:800;text-align:left;line-height:1.2}
+.hogoal{background:#eef3ff;border-left:4px solid #1d4ed8;padding:6px 10px;margin:6px 0;font-size:10pt;text-align:left}.hogoal ul{margin:2px 0 0;padding-left:18px}
+.hom{border:1.5px solid #4d7c0f;background:#f3f8e8;padding:6px 10px;margin:8px 0;border-radius:4px;text-align:left}.hof{border-left:4px solid #b42332;background:#fbecee;padding:6px 10px;margin:8px 0;text-align:left}
+.hot{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt;text-align:left}.hot th,.hot td{border:1px solid #999;padding:4px 6px;vertical-align:top}.hot th{background:#e8edf5}
+.hofigs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end}.hofig{text-align:center;margin:6px auto;break-inside:avoid}.hofig svg{max-width:100%;height:auto}.hofig .cap{font-size:9pt;color:#333;margin-top:2px}
+.hofoot{margin-top:12px;border-top:1px solid #bbb;padding-top:4px;font-size:8pt;color:#666;text-align:right}
+.ho svg text{fill:#111}.ho .eng,.ho .engrid{color:#111}
+@media print{body.printho *{visibility:hidden}body.printho .ho,body.printho .ho *{visibility:visible}body.printho .ho{position:absolute;left:0;top:0;margin:0;box-shadow:none;width:100%;max-width:none;padding:0}@page{size:A4;margin:14mm}body.printho .ho h3{break-after:avoid}body.printho .hot,body.printho .hom,body.printho .hof{break-inside:avoid}}
 .lstep{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 10px}.lstep li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--card));font-size:13px;color:var(--mut)}.lstep li span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);font-weight:800;font-size:12px}.lstep li.on{background:#1d4ed8;color:#fff;font-weight:700}.lstep li.on span{background:#fff;color:#1d4ed8;border-color:#fff}.lstep li.dn{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}.lstep li.dn span{background:var(--ok);color:#fff;border-color:var(--ok)}.lstep li.sk{opacity:.55;text-decoration:line-through}.lsh{margin:0 0 6px;font-size:19px}.lgo{font-size:16px;padding:10px 16px}
 .kit-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.kit-grid{grid-template-columns:1fr}.kit-model{order:-1;position:relative;top:auto}.kit-model svg{max-width:250px!important}}
@@ -727,9 +738,10 @@ function phaseCount(s){const el=$('#pc2');if(!el)return;const P=s.tasks.filter(i
 function taskHTML(t,s,i){const st=S.t[t.id]||{};return `<div class="card task ${t.lv<3?'p':'w'} ${st.done?'done':''}" id="T${t.id}" data-id="${t.id}"><div class="hd"><span class="lab">${t.lv<3?'PFLICHT':'WAHL'}</span><span class="sep">|</span><b>Aufgabe ${s.nr}.${i}</b><span class="stars">${stars(t.lv)}</span>${st.done?'<span class="ok">✓ erledigt</span>':''}</div><div class="q">${t.q}</div>${t.en?`<details class="enbox"><summary><span class="enb">EN</span>Hilfe: EN-Tabelle einblenden</summary><p class="small" style="margin:6px 0">EN-Werte aus dem PSE der FOS/BOS (unten rechts in jedem Elementkästchen)</p>${window.enGrid()}</details>`:''}<div class="body"></div></div>`}
 
 /* ---------- Aufgabentypen ---------- */
-function rec(t,ok){const st=S.t[t.id]=S.t[t.id]||{tries:0};st.done=true;if(st.first==null)st.first=ok;save();const c=$('#T'+t.id);c.classList.add('done');{const hd=c.querySelector('.hd');if(hd&&!hd.querySelector('.ok'))hd.insertAdjacentHTML('beforeend','<span class="ok">✓ erledigt</span>')}nav(location.hash.slice(1));const cs=STEPS.find(x=>x.id===location.hash.slice(1));if(cs)phaseCount(cs)}
+function rec(t,ok,sol){const st=S.t[t.id]=S.t[t.id]||{tries:0};if(sol&&!st.done)st.l=1;st.done=true;if(st.first==null)st.first=ok;save();const c=$('#T'+t.id);c.classList.add('done');{const hd=c.querySelector('.hd');if(hd&&!hd.querySelector('.ok'))hd.insertAdjacentHTML('beforeend','<span class="ok">✓ erledigt</span>')}nav(location.hash.slice(1));const cs=STEPS.find(x=>x.id===location.hash.slice(1));if(cs)phaseCount(cs)}
 function fbBox(){return `<div class="fb"></div>`}
-function setFb(el,cls,html){el.className='fb show '+cls;el.innerHTML=html}
+function setFb(el,cls,html){el.className='fb show '+cls;el.innerHTML=html;if(cls==='no'){const c=el.closest&&el.closest('.task');if(c&&c.dataset.id){const st=S.t[c.dataset.id]=S.t[c.dataset.id]||{tries:0};if(!st.done){st.w=(st.w||0)+1;save()}}}}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.task');if(!c||!c.dataset.id)return;const st=S.t[c.dataset.id]=S.t[c.dataset.id]||{tries:0};if(st.done)return;if(e.target.closest('.shs'))st.l=1;else if(e.target.closest('.enbox summary'))st.h=1;else return;save()},true);
 /* ---------- Strukturformel-Editor (Zeichenaufgabe) ---------- */
 const VAL={H:1,C:4,N:4,O:4,F:4,Cl:4,S:4};/* Elektronenpaare gesamt: H 1, sonst 4 (Oktett) */
 function lpAngles(bAng,n){if(!n)return[];const b=bAng.map(a=>(a%360+360)%360).sort((x,y)=>x-y);if(!b.length)return Array.from({length:n},(_,k)=>-90+k*360/n);const gaps=b.map((a,k)=>({s:a,w:(k<b.length-1?b[k+1]:b[0]+360)-a,c:0}));for(let k=0;k<n;k++){gaps.sort((x,y)=>y.w/(y.c+1)-x.w/(x.c+1));gaps[0].c++}const out=[];gaps.forEach(g=>{for(let k=1;k<=g.c;k++)out.push(g.s+g.w*k/(g.c+1))});return out}
@@ -763,7 +775,7 @@ function drawTask(t,b,st,reset){
  const M=t.mol;
  $('.ck',b).onclick=()=>{D.tries++;const cnt={};D.atoms.forEach(a=>cnt[a.e]=(cnt[a.e]||0)+1);
   const els=[...new Set(Object.keys(cnt).concat(Object.keys(M.atoms)))];const want=Object.entries(M.atoms).map(([e,n])=>`${n} ${e}-Atom${n>1?'e':''}`).join(', ');
-  const fail=m=>{setFb(fb,'no','<b>Noch nicht.</b> '+m+(D.tries>=3?' <button class="btn sm ghost shs">Lösung zeigen</button>':''));const sb=$('.shs',fb);if(sb)sb.onclick=()=>{$('.dt-sol',b).innerHTML=`<div class="box info"><b>Lösung:</b> Strukturformel ${M.f} mit allen freien Elektronenpaaren${t.solTxt?' – '+t.solTxt:''}<div style="max-width:300px;margin:auto">${window.molSVG(t.solKey,{sc:1.3,flat:1})}</div></div>`;rec(t,false)}};
+  const fail=m=>{setFb(fb,'no','<b>Noch nicht.</b> '+m+(D.tries>=3?' <button class="btn sm ghost shs">Lösung zeigen</button>':''));const sb=$('.shs',fb);if(sb)sb.onclick=()=>{$('.dt-sol',b).innerHTML=`<div class="box info"><b>Lösung:</b> Strukturformel ${M.f} mit allen freien Elektronenpaaren${t.solTxt?' – '+t.solTxt:''}<div style="max-width:300px;margin:auto">${window.molSVG(t.solKey,{sc:1.3,flat:1})}</div></div>`;rec(t,false,1)}};
   if(!D.atoms.length)return setFb(fb,'neu','Zeichnen Sie zuerst die Strukturformel.');
   if(els.some(e=>(cnt[e]||0)!==(M.atoms[e]||0)))return fail(`Zählen Sie die Atome: Die Formel ${M.f} enthält ${want}.`);
   const key=x=>[D.atoms[x.a].e,D.atoms[x.b].e].sort().join('-');const have=D.bonds.map(x=>key(x)+x.o).sort().join(),need=M.bonds.map(([p,q,o])=>[p,q].sort().join('-')+o).sort().join();
@@ -800,7 +812,7 @@ function ddTask(t,b,st,reset){const V=t._v||(t._v={});let pick=null,tries=0;
   $$('.ddz',b).forEach(z=>{const [k,i]=z.dataset.z.split('_');const want=DDM[k].atoms[+i].a,have=V[z.dataset.z]||'';tot++;const ok=want===have;if(ok)n++;z.classList.add(ok?'ok':'no');if(!ok&&tries>1){V[z.dataset.z]=want;$('text',z).textContent=want==='+'?'δ+':want==='-'?'δ−':''}});
   if(n===tot){setFb(fb,'ok','<b>Alles richtig!</b> '+(t.ok||''));rec(t,tries===1)}
   else if(tries===1)setFb(fb,'no',`<b>${n} von ${tot} Feldern richtig.</b> Rot markierte Felder stimmen noch nicht. <b>Tipp:</b> ${t.hint} Sie haben eine zweite Chance.`);
-  else{setFb(fb,'no',`<b>${n} von ${tot} Feldern richtig.</b> Die richtige Lösung ist jetzt eingetragen. ${t.sol||''}`);rec(t,false)}}}
+  else{setFb(fb,'no',`<b>${n} von ${tot} Feldern richtig.</b> Die richtige Lösung ist jetzt eingetragen. ${t.sol||''}`);rec(t,false,1)}}}
 
 function renderTask(t){const c=$('#T'+t.id),b=$('.body',c);const st=S.t[t.id]||{};
  const reset=`<button class="btn sm ghost rs">Noch einmal üben</button>`;
@@ -808,26 +820,26 @@ function renderTask(t){const c=$('#T'+t.id),b=$('.body',c);const st=S.t[t.id]||{
   let tries=0;$('.ck',b).onclick=()=>{const v=$('input:checked',b);const fb=$('.fb',b);if(!v){setFb(fb,'neu','Bitte wählen Sie eine Antwort aus.');return}tries++;const o=op[+v.value];$$('label',b).forEach(l=>l.className='');
    if(o[1]){v.closest('label').className='ok';setFb(fb,'ok','<b>Richtig!</b> '+o[2]);rec(t,tries===1)}
    else if(tries===1){v.closest('label').className='no';setFb(fb,'no','<b>Noch nicht.</b> '+o[2]+'<br><b>Tipp:</b> '+t.hint+' Sie haben eine zweite Chance.')}
-   else{v.closest('label').className='no';const r=op.find(x=>x[1]);$$('label',b)[op.indexOf(r)].className='ok';setFb(fb,'no','<b>Leider nicht.</b> '+o[2]+'<br>Richtig ist: <b>'+r[0]+'</b>. '+r[2]+'<br>Diese Aufgabe erscheint im Lernnachweis unter „noch einmal üben“.');rec(t,false)}}}
+   else{v.closest('label').className='no';const r=op.find(x=>x[1]);$$('label',b)[op.indexOf(r)].className='ok';setFb(fb,'no','<b>Leider nicht.</b> '+o[2]+'<br>Richtig ist: <b>'+r[0]+'</b>. '+r[2]+'<br>Diese Aufgabe erscheint im Lernnachweis unter „noch einmal üben“.');rec(t,false,1)}}}
  else if(t.type==='assign'){const its=t._o||(t._o=shuffle(t.items));b.innerHTML=`<div>${its.map((it,i)=>`<div class="arow" data-i="${i}"><b>${it.l}</b><select aria-label="${esc(it.l)}"><option value="">– bitte wählen –</option>${it.ch.map(c=>`<option>${c}</option>`).join('')}</select><div class="m"></div></div>`).join('')}</div><div class="row"><button class="btn ck">Prüfen</button>${st.done?reset:''}</div>${fbBox()}`;
   let tries=0;$('.ck',b).onclick=()=>{const rows=$$('.arow',b);if(rows.some(r=>!$('select',r).value)){setFb($('.fb',b),'neu','Bitte füllen Sie alle Felder aus.');return}tries++;let n=0;
    rows.forEach(r=>{const it=its[+r.dataset.i],v=$('select',r).value,ok=v===it.a;r.classList.toggle('ok',ok);r.classList.toggle('no',!ok);if(ok)n++;$('.m',r).textContent=ok?'':(tries===1?it.fb:`Richtig: ${it.a}. ${it.fb}`);if(!ok&&tries>1)$('select',r).value=it.a});
    const fb=$('.fb',b);if(n===rows.length){setFb(fb,'ok',`<b>Alles richtig!</b> ${tries===1?'Beim ersten Versuch.':''}`);rows.forEach(r=>$('.m',r).textContent='');rec(t,tries===1)}
    else if(tries===1)setFb(fb,'no',`<b>${n} von ${rows.length} richtig.</b> Lesen Sie die Hinweise bei den rot markierten Zeilen. <b>Tipp:</b> ${t.hint} Sie haben eine zweite Chance.`);
-   else{setFb(fb,'no',`<b>${n} von ${rows.length} richtig.</b> Die richtigen Lösungen sind jetzt eingetragen. Lesen Sie die Begründungen.`);rec(t,false)}}}
+   else{setFb(fb,'no',`<b>${n} von ${rows.length} richtig.</b> Die richtigen Lösungen sind jetzt eingetragen. Lesen Sie die Begründungen.`);rec(t,false,1)}}}
  else if(t.type==='ntab'){b.innerHTML=`<div class="ntab">${t.rows.map(([x,y],i)=>`<div class="arow" data-i="${i}"><b>${x}–${y}</b><input inputmode="decimal" placeholder="ΔEN" aria-label="ΔEN ${x}–${y}"><select aria-label="Bindungsart ${x}–${y}"><option value="">Bindungsart …</option><option value="unpolare Atombindung">unpolar</option><option value="polare Atombindung">polar</option><option value="Ionenbindung">Ionenbindung</option></select><div class="m"></div></div>`).join('')}</div><div class="row"><button class="btn ck">Prüfen</button>${st.done?reset:''}</div>${fbBox()}`;
   let tries=0;$('.ck',b).onclick=()=>{const rows=$$('.arow',b);tries++;let n=0;
    rows.forEach(r=>{const [x,y]=t.rows[+r.dataset.i],{d,t:bt}=bondType(x,y);const vi=parseFloat($('input',r).value.replace(',','.')),vs=$('select',r).value;const okD=Math.abs(vi-d)<0.051,okT=vs===bt;const ok=okD&&okT;r.classList.toggle('ok',ok);r.classList.toggle('no',!ok);if(ok)n++;
     let m='';const hi=EN[x]>=EN[y]?x:y,lo=hi===x?y:x;if(!okD)m+=`ΔEN: EN(${hi}) = ${kz(EN[hi].toFixed(1))}, EN(${lo}) = ${kz(EN[lo].toFixed(1))} → größerer minus kleinerer Wert${tries>1?` = ${kz(d.toFixed(1))}`:''}. `;
     if(!okT&&okD)m+=`Die Rechnung stimmt. Prüfen Sie die Grenzen der Faustregel für ΔEN = ${kz(d.toFixed(1))}${METAL.has(x)||METAL.has(y)?' – beteiligt ist ein Metall-Atom':''}. `;if(!okT&&tries>1)m+=`Bindungsart: ${bt}.`;$('.m',r).textContent=m;
     if(tries>1&&!ok){$('input',r).value=kz(d.toFixed(1));$('select',r).value=bt}});
-   const fb=$('.fb',b);if(n===rows.length){setFb(fb,'ok','<b>Alles richtig!</b>');rec(t,tries===1)}else if(tries===1)setFb(fb,'no',`<b>${n} von ${rows.length} Zeilen richtig.</b> <b>Tipp:</b> ${t.hint} Sie haben eine zweite Chance.`);else{setFb(fb,'no',`<b>${n} von ${rows.length} richtig.</b> Die Lösungen sind eingetragen.`);rec(t,false)}}}
+   const fb=$('.fb',b);if(n===rows.length){setFb(fb,'ok','<b>Alles richtig!</b>');rec(t,tries===1)}else if(tries===1)setFb(fb,'no',`<b>${n} von ${rows.length} Zeilen richtig.</b> <b>Tipp:</b> ${t.hint} Sie haben eine zweite Chance.`);else{setFb(fb,'no',`<b>${n} von ${rows.length} richtig.</b> Die Lösungen sind eingetragen.`);rec(t,false,1)}}}
  else if(t.type==='sort'){let ord=t._o||(t._o=(()=>{let o;do{o=shuffle(t.items)}while(o.join()===t.items.join());return o})());
   const draw=()=>{$('.sort',b).innerHTML=ord.map((x,i)=>`<li data-i="${i}"><span>${x}</span><button class="up" aria-label="nach oben">▲</button><button class="dn" aria-label="nach unten">▼</button></li>`).join('')};
   b.innerHTML=`<ol class="sort"></ol><div class="row"><button class="btn ck">Prüfen</button>${st.done?reset:''}</div>${fbBox()}`;draw();
   $('.sort',b).onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const i=+btn.closest('li').dataset.i,j=btn.classList.contains('up')?i-1:i+1;if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];draw();$$('.sort li',b)[j].querySelector(btn.classList.contains('up')?'.up':'.dn').focus()};
   let tries=0;$('.ck',b).onclick=()=>{tries++;let n=0;$$('.sort li',b).forEach((li,i)=>{const ok=ord[i]===t.items[i];li.className=ok?'ok':'no';if(ok)n++});const fb=$('.fb',b);
-   if(n===ord.length){setFb(fb,'ok','<b>Richtig!</b> '+t.fb);rec(t,tries===1)}else if(tries===1)setFb(fb,'no',`<b>${n} von ${ord.length} an der richtigen Stelle.</b> Grün markierte Einträge stimmen bereits. Sie haben eine zweite Chance.`);else{ord=t.items.slice();t._o=ord;draw();$$('.sort li',b).forEach(li=>li.className='ok');setFb(fb,'no','<b>Die richtige Reihenfolge ist jetzt eingetragen:</b> '+t.fb);rec(t,false)}}}
+   if(n===ord.length){setFb(fb,'ok','<b>Richtig!</b> '+t.fb);rec(t,tries===1)}else if(tries===1)setFb(fb,'no',`<b>${n} von ${ord.length} an der richtigen Stelle.</b> Grün markierte Einträge stimmen bereits. Sie haben eine zweite Chance.`);else{ord=t.items.slice();t._o=ord;draw();$$('.sort li',b).forEach(li=>li.className='ok');setFb(fb,'no','<b>Die richtige Reihenfolge ist jetzt eingetragen:</b> '+t.fb);rec(t,false,1)}}}
  else if(t.type==='self'){const txt=S.txt[t.id]||'';
   b.innerHTML=`${t.draw?'<p class="small">Zeichnen Sie auf Papier oder im Heft. Schreiben Sie Ihre Erklärung zusätzlich in das Feld.</p>':''}
   ${t.chips?`<div class="small">${t.chipLab||'Satzbausteine (antippen zum Einfügen):'}</div><div class="chips">${t.chips.map(c=>`<button type="button">${c}</button>`).join('')}</div>`:''}
@@ -846,10 +858,11 @@ function renderTask(t){const c=$('#T'+t.id),b=$('.body',c);const st=S.t[t.id]||{
 }
 
 /* ---------- Exit-Ticket ---------- */
+function hoBox(s){const b=$('#hobox');if(!b)return;if(S.ex[s.id]==null){b.innerHTML='';return}b.innerHTML=`<div class="box merke" style="margin-top:14px"><b class="h">Ihr Handout zu Lernschritt ${s.nr}</b>Alles Wichtige aus diesem Lernschritt auf einem Blatt – zum Abheften.<div class="row" style="margin-top:8px"><a class="btn lime" href="#ho${s.nr}">Handout öffnen</a></div><label class="hochk"><input type="checkbox" id="hoq" ${S.ho&&S.ho[s.id]?'checked':''}> Ich möchte das Handout <b>ausgedruckt</b> von meiner Lehrkraft bekommen.</label></div>`;$('#hoq').onchange=e=>{S.ho=S.ho||{};if(e.target.checked)S.ho[s.id]=1;else delete S.ho[s.id];save()}}
 function exitTicket(s){const el=$('#exq');const qs=s.exit.map(([q,o,c])=>{const ord=shuffle(o.map((x,i)=>[x,i===c]));return {q,ord}});
- el.innerHTML=qs.map((x,k)=>`<div style="margin:10px 0"><b>${k+1}. ${x.q}</b><div class="opts" style="margin-top:6px">${x.ord.map((o,i)=>`<label><input type="radio" name="ex${k}" value="${i}"><span>${o[0]}</span></label>`).join('')}</div></div>`).join('')+(s.exitTxt?`<div style="margin:14px 0 6px"><b>4. Freie Erklärung</b><div style="margin:4px 0 6px">${s.exitTxt}</div><textarea id="ext" placeholder="Ihre Antwort in ganzen Sätzen …" style="min-height:110px">${esc(S.ext[s.id]||'')}</textarea><p class="small">Diese Antwort liest Ihre Lehrkraft in mebis und gibt Ihnen Rückmeldung.</p></div>`:'')+`<div class="row"><button class="btn lime" id="exb">Exit-Ticket abgeben</button></div><div class="fb" id="exf"></div>${S.ex[s.id]!=null?`<p class="small">Bisheriges Ergebnis: ${S.ex[s.id]} von 3.</p>`:''}`;
+ el.innerHTML=qs.map((x,k)=>`<div style="margin:10px 0"><b>${k+1}. ${x.q}</b><div class="opts" style="margin-top:6px">${x.ord.map((o,i)=>`<label><input type="radio" name="ex${k}" value="${i}"><span>${o[0]}</span></label>`).join('')}</div></div>`).join('')+(s.exitTxt?`<div style="margin:14px 0 6px"><b>4. Freie Erklärung</b><div style="margin:4px 0 6px">${s.exitTxt}</div><textarea id="ext" placeholder="Ihre Antwort in ganzen Sätzen …" style="min-height:110px">${esc(S.ext[s.id]||'')}</textarea><p class="small">Diese Antwort liest Ihre Lehrkraft in mebis und gibt Ihnen Rückmeldung.</p></div>`:'')+`<div class="row"><button class="btn lime" id="exb">Exit-Ticket abgeben</button></div><div class="fb" id="exf"></div>${S.ex[s.id]!=null?`<p class="small">Bisheriges Ergebnis: ${S.ex[s.id]} von 3.</p>`:''}<div id="hobox"></div>`;hoBox(s);
  $('#exb').onclick=()=>{let n=0,miss=0;qs.forEach((x,k)=>{const v=$(`input[name=ex${k}]:checked`,el);const labs=$$(`input[name=ex${k}]`,el).map(i=>i.closest('label'));labs.forEach(l=>l.className='');if(!v){miss++;return}const ok=x.ord[+v.value][1];if(ok)n++;v.closest('label').className=ok?'ok':'no';labs[x.ord.findIndex(o=>o[1])].className='ok'});
-  if(miss){setFb($('#exf'),'neu','Bitte beantworten Sie alle drei Fragen.');return}if(s.exitTxt){const v=($('#ext',el).value||'').trim();if(v.length<40){setFb($('#exf'),'neu','Bitte schreiben Sie bei Frage 4 eine Erklärung in ganzen Sätzen (mindestens zwei Sätze).');return}S.ext[s.id]=v}S.ex[s.id]=n;save();nav(s.id);phaseCount(s);
+  if(miss){setFb($('#exf'),'neu','Bitte beantworten Sie alle drei Fragen.');return}if(s.exitTxt){const v=($('#ext',el).value||'').trim();if(v.length<40){setFb($('#exf'),'neu','Bitte schreiben Sie bei Frage 4 eine Erklärung in ganzen Sätzen (mindestens zwei Sätze).');return}S.ext[s.id]=v}S.ex[s.id]=n;save();nav(s.id);phaseCount(s);hoBox(s);
   setFb($('#exf'),n===3?'ok':'neu',n===3?'<b>3 von 3 – sehr gut!</b> Weiter zum nächsten Lernschritt.':`<b>${n} von 3.</b> Schauen Sie sich die grün markierten Antworten an und lesen Sie die passenden Stellen im Input noch einmal.`)}}
 
 /* ---------- Interaktive Abbildungen ---------- */
@@ -1108,6 +1121,7 @@ function proof(){const d=new Date();const ds=d.toLocaleDateString('de-DE');let t
  ${window.MEBIS_ZW?'':`<div class="row"><label style="flex:0 1 140px">Klasse<br><input id="kl" value="${esc(S.kl||'')}" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)"></label></div>`}
  <div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Lernschritt</th><th>Pflicht</th><th>Wahl</th><th>Exit</th><th>Zeit</th></tr></thead><tbody>${html}</tbody></table></div>
  ${rep.length?`<div class="box falle"><b class="h">Noch einmal üben</b>Aufgaben ${rep.join(', ')} – öffnen Sie die Aufgabe und tippen Sie auf „Noch einmal üben“.</div>`:''}
+ <h3>Ihre Handouts</h3><p class="small">Je Lernschritt ein Blatt mit allen wichtigen Inhalten – verfügbar, sobald Sie das Exit-Ticket abgegeben haben.</p><ul class="holist">${STEPS.map(s=>`<li>${S.ex[s.id]!=null?`<a href="#ho${s.nr}">Handout ${s.nr}: ${HO[s.id].t}</a>${S.ho&&S.ho[s.id]?' <span class="small">· Ausdruck gewünscht ✓</span>':''}`:`<span class="small">Handout ${s.nr}: ${HO[s.id].t} – nach dem Exit-Ticket</span>`}</li>`).join('')}</ul>
  <h3>Text für mebis</h3><textarea id="ptx" readonly style="min-height:240px;font-size:14px">${esc(tx)}</textarea>
  <div class="row"><button class="btn lime" id="cp">Lernnachweis kopieren</button><button class="btn ghost" id="dl">Als Textdatei speichern</button><button class="btn ghost" id="pr">Drucken / als PDF</button></div><div class="fb" id="pf"></div>
  <details class="hilfe" style="margin-top:16px"><summary>Fortschritt auf diesem Gerät löschen</summary><p>Löscht alle Antworten und Ergebnisse dieser Lerneinheit auf diesem Gerät.</p><button class="btn sm" id="del">Ja, alles löschen</button></details></div>`}
@@ -1116,15 +1130,88 @@ function initProof(){const f=$('#pf');$('#cp').onclick=async()=>{try{await navig
  $('#pr').onclick=()=>{try{window.print()}catch(e){setFb(f,'neu','Drucken ist hier nicht möglich – bitte kopieren Sie den Text.')}};
  $('#del').onclick=()=>{S={t:{},ex:{},time:{},txt:{}};save();location.hash='#start';route()}}
 
+/* ---------- Handouts (Hefteintrag je Lernschritt) ---------- */
+const ϑb='ϑ<sub>b</sub>',ϑm='ϑ<sub>m</sub>';
+const HO={
+s1:{t:'Elektronegativität',b:()=>`
+<h3>Was gibt die Elektronegativität an?</h3>
+<p>Die <b>Elektronegativität (EN)</b> gibt an, wie stark ein Atom das bindende Elektronenpaar einer Atombindung zu sich zieht. Der Chemiker Linus Pauling hat dafür eine Skala eingeführt: Das Fluor-Atom zieht am stärksten und erhält den Wert 4,0.</p>
+<p>Die EN-Werte stehen im PSE der FOS/BOS in jedem Elementfeld <b>rechts unten</b>. Für die Edelgase ist meist kein EN-Wert angegeben.</p>
+<div class="hofig">${enGrid()}<div class="cap">Abb. 1: EN-Werte ausgewählter Hauptgruppenelemente (PSE der FOS/BOS)</div></div>
+<h3>Wie ändert sich die EN im Periodensystem?</h3>
+<table class="hot"><tr><th>Richtung</th><th>EN</th><th>Begründung mit dem Atombau</th></tr>
+<tr><td>innerhalb einer <b>Periode</b> (von links nach rechts)</td><td><b>nimmt zu</b></td><td>Die Zahl der Protonen im Atomkern nimmt zu. Die Valenzelektronen liegen auf derselben Energiestufe, also etwa gleich weit vom Kern entfernt. Der stärker positiv geladene Kern zieht das bindende Elektronenpaar stärker an.</td></tr>
+<tr><td>innerhalb einer <b>Hauptgruppe</b> (von oben nach unten)</td><td><b>nimmt ab</b></td><td>Mit jeder Periode kommt eine besetzte Energiestufe hinzu. Das bindende Elektronenpaar ist weiter vom Kern entfernt und wird von den inneren Elektronen abgeschirmt – die Anziehung wird schwächer.</td></tr></table>
+<div class="hom"><b>Merke:</b> Das Fluor-Atom hat die höchste EN (4,0). Die EN ist umso höher, je weiter rechts oben ein Element im PSE steht (ohne Edelgase).</div>`},
+s2:{t:'Bindungspolarität',b:()=>`
+<h3>Unpolar – polar – ionisch</h3>
+<p>Entscheidend für die Art der Bindung ist die <b>Elektronegativitätsdifferenz ΔEN</b> der beiden Bindungspartner:<br><b>ΔEN = größerer EN-Wert − kleinerer EN-Wert</b></p>
+<table class="hot"><tr><th>ΔEN</th><th>Bindungsart</th><th>Beispiel</th></tr>
+<tr><td>unter 0,5</td><td>(nahezu) <b>unpolare Atombindung</b></td><td>Cl–Cl im Chlor-Molekül (Cl₂): ΔEN = 3,2 − 3,2 = 0<br>C–H im Methan-Molekül (CH₄): ΔEN = 2,6 − 2,2 = 0,4</td></tr>
+<tr><td>0,5 bis 1,7</td><td><b>polare Atombindung</b></td><td>H–Cl im Hydrogenchlorid-Molekül (HCl): ΔEN = 3,2 − 2,2 = 1,0<br>O–H im Wasser-Molekül (H₂O): ΔEN = 3,4 − 2,2 = 1,2</td></tr>
+<tr><td>über 1,7</td><td><b>Ionenbindung</b> (Metall- und Nichtmetall-Atome)</td><td>Natriumchlorid (Na⁺Cl⁻): ΔEN = 3,2 − 0,9 = 2,3</td></tr></table>
+<p class="small">Die Übergänge sind fließend. Zwischen zwei Nichtmetall-Atomen liegt immer eine Atombindung vor.</p>
+<h3>Partialladungen</h3>
+<p>Bei einer polaren Atombindung ist das bindende Elektronenpaar zum Atom mit der höheren EN verschoben. Dieses Atom erhält eine negative <b>Partialladung δ−</b> (Teilladung, „delta minus“), der Bindungspartner eine positive Partialladung <b>δ+</b>. Das Molekül ist insgesamt ungeladen.</p>
+<div class="hofigs"><div class="hofig">${mol(MOL.HCl,{d:1,sc:.85})}<div class="cap">Abb. 1: Hydrogenchlorid-Molekül</div></div><div class="hofig">${mol(MOL.H2O,{d:1,sc:.85})}<div class="cap">Abb. 2: Wasser-Molekül</div></div></div>
+<div class="hof"><b>Vorsicht, Falle!</b> δ− am Cl-Atom bedeutet <b>nicht</b>, dass ein Chlorid-Ion vorliegt. Das Elektronenpaar ist nur zum Cl-Atom hin verschoben – es wird nicht vollständig übertragen.</div>
+<h3>Lösung zum Einstieg (Lakehurst)</h3>
+<p>Durch die entgegengesetzten Partialladungen ziehen sich die Bindungspartner zusätzlich an. Eine polare Atombindung ist dadurch stabiler als eine vergleichbare unpolare Atombindung. Bei der Reaktion von Wasserstoff mit Sauerstoff werden unpolare H–H- und O=O-Bindungen gespalten und polare O–H-Bindungen gebildet – dabei wird viel Energie frei.</p>`},
+s3:{t:'Dipolmoleküle',b:()=>`
+<h3>Ladungsschwerpunkte</h3>
+<p>In einem Molekül mit polaren Atombindungen kann man sich alle positiven Partialladungen in einem Punkt vereinigt denken – dem <b>positiven Ladungsschwerpunkt</b> – und alle negativen im <b>negativen Ladungsschwerpunkt</b>. Ob die beiden zusammenfallen, hängt vom räumlichen Bau ab. Gehen Sie deshalb immer von der <b>Raumformel</b> aus.</p>
+<div class="hom"><b>Definition:</b> Moleküle, bei denen der positive und der negative Ladungsschwerpunkt <b>nicht</b> zusammenfallen, heißen <b>Dipolmoleküle</b>. Dafür müssen beide Bedingungen erfüllt sein:<br>1. Das Molekül enthält polare Atombindungen.<br>2. Das Molekül ist unsymmetrisch gebaut, sodass die Ladungsschwerpunkte getrennt sind.<br>Nach außen sind Dipolmoleküle ungeladen.</div>
+<div class="hofigs"><div class="hofig">${mol(MOL.H2O,{d:1,c:1,sc:.62})}<div class="cap">Wasser-Molekül: gewinkelt<br><b>Dipolmolekül</b></div></div><div class="hofig">${mol(MOL.NH3,{d:1,c:1,sc:.62})}<div class="cap">Ammoniak-Molekül: trigonal-pyramidal<br><b>Dipolmolekül</b></div></div><div class="hofig">${mol(MOL.CO2,{d:1,c:1,sc:.62})}<div class="cap">Kohlenstoffdioxid-Molekül: linear<br><b>kein Dipolmolekül</b></div></div><div class="hofig">${mol(MOL.CCl4,{d:1,c:1,sc:.62})}<div class="cap">Tetrachlormethan-Molekül: tetraedrisch<br><b>kein Dipolmolekül</b></div></div></div>
+<p class="small">Abb. 1: Raumformeln mit Partialladungen und Ladungsschwerpunkten (rot: positiver, blau: negativer Ladungsschwerpunkt). Keil: Bindung zeigt nach vorn, gestrichelter Keil: nach hinten.</p>
+<div class="hof"><b>Vorsicht, Falle!</b> „Polare Atombindung“ und „Dipolmolekül“ sind nicht dasselbe. Die Polarität ist eine Eigenschaft einer <b>Bindung</b>, ein Dipol eine Eigenschaft des ganzen <b>Moleküls</b>. Beispiel: Das Kohlenstoffdioxid-Molekül enthält polare Bindungen, ist aber kein Dipolmolekül.</div>
+<h3>Lösung zum Einstieg: Ablenkung eines Wasserstrahls</h3>
+<p><b>Beobachtung:</b> Ein Wasserstrahl wird von einem geriebenen (elektrisch geladenen) Kunststoffstab oder Luftballon abgelenkt, von einem ungeriebenen nicht.</p>
+<p><b>Erklärung (Teilchenebene):</b> Wasser-Moleküle sind Dipolmoleküle. In der Nähe des geladenen Stabs drehen sie sich so, dass ihr entgegengesetzt geladenes Ende zum Stab zeigt. Dadurch werden die Wasser-Moleküle vom Stab angezogen – der Strahl wird abgelenkt. Ein Strahl aus Heptan oder Tetrachlormethan wird nicht abgelenkt, weil diese Moleküle keine Dipolmoleküle sind.</p>`},
+s4:{t:'Zwischenmolekulare Wechselwirkungen',b:()=>`
+<h3>Bindungen und Wechselwirkungen</h3>
+<p><b>Innerhalb</b> eines Moleküls sind die Atome durch Atombindungen fest verbunden. <b>Zwischen</b> den Molekülen wirken viel schwächere Anziehungskräfte, die <b>zwischenmolekularen Wechselwirkungen (ZMW)</b>. Beim Sieden eines molekularen Stoffes werden nur die ZMW überwunden – die Moleküle bleiben erhalten. Je stärker die ZMW, desto höher sind Schmelztemperatur (${ϑm}) und Siedetemperatur (${ϑb}).</p>
+<p class="small">Formelzeichen: ϑ („Theta“) steht für die Temperatur in °C; ${ϑm} = Schmelztemperatur (m von <i>to melt</i> = schmelzen), ${ϑb} = Siedetemperatur (b von <i>to boil</i> = sieden).</p>
+<table class="hot"><tr><th>Art der Wechselwirkung</th><th>zwischen …</th><th>Entstehung</th></tr>
+<tr><td><b>London-Dispersions-Wechselwirkung (LDW)</b><br><span class="small">ca. 0,1 – 5 kJ/mol</span></td><td>allen Molekülen; bei unpolaren Molekülen die einzige ZMW</td><td>Die Elektronen sind ständig in Bewegung. Kurzzeitig entsteht ein spontaner Dipol, der im Nachbarmolekül einen Dipol induziert – beide ziehen sich an. Je größer das Molekül (je mehr Elektronen), desto stärker die LDW.</td></tr>
+<tr><td><b>Dipol-Dipol-Wechselwirkung</b><br><span class="small">ca. 5 – 25 kJ/mol</span></td><td>Dipolmolekülen</td><td>Die positive Partialladung eines Moleküls zieht die negative Partialladung des Nachbarmoleküls an.</td></tr>
+<tr><td><b>Wasserstoffbrücke</b><br><span class="small">ca. 10 – 40 kJ/mol</span></td><td>Molekülen mit H-Atomen, die an ein N-, O- oder F-Atom gebunden sind</td><td>Das stark positiv polarisierte H-Atom wird von einem freien Elektronenpaar eines N-, O- oder F-Atoms im Nachbarmolekül angezogen.</td></tr></table>
+<p class="small">Zum Vergleich: Atombindung innerhalb eines Moleküls ca. 150 – 950 kJ/mol (gerundete Richtwerte).</p>
+<div class="hofigs"><div class="hofig">${ddFig()}<div class="cap">Abb. 1: Dipol-Dipol-Wechselwirkung zwischen Hydrogenchlorid-Molekülen</div></div><div class="hofig" style="max-width:270px">${hbFig()}<div class="cap">Abb. 2: Ein Wasser-Molekül bildet bis zu vier Wasserstoffbrücken aus</div></div></div>
+<div class="hom"><b>So entscheiden Sie, welche ZMW zwischen den Molekülen eines Stoffes wirken:</b><br>1. Raumformel eines Moleküls zeichnen und Partialladungen eintragen.<br>2. Keine polaren Bindungen <b>oder</b> Ladungsschwerpunkte fallen zusammen → kein Dipolmolekül → nur <b>LDW</b>.<br>3. Dipolmolekül → <b>Dipol-Dipol-WW</b> (und LDW).<br>4. Zusätzlich ein H-Atom an N, O oder F gebunden → <b>Wasserstoffbrücken</b> (und Dipol-Dipol-WW, LDW).</div>
+<div class="hof"><b>Vorsicht, Falle!</b> Eine Wasserstoffbrücke ist keine Bindung innerhalb eines Moleküls, sondern eine Anziehung zwischen zwei Molekülen. Beim Sieden von Wasser werden die Wasserstoffbrücken überwunden, die O–H-Bindungen bleiben erhalten – es entsteht Wasserdampf, kein Wasserstoff und kein Sauerstoff.</div>
+<h3>Lösung zum Einstieg</h3><p>Zwischen Wasser-Molekülen wirken Wasserstoffbrücken, zwischen Kohlenstoffdioxid-Molekülen nur schwache LDW (CO₂-Moleküle sind keine Dipolmoleküle). Deshalb ist Wasser bei Raumtemperatur flüssig, Kohlenstoffdioxid gasförmig.</p>`},
+s5:{t:'Eigenschaften molekularer Stoffe',b:()=>`
+<div class="hom"><b>Stoffebene und Teilchenebene:</b> Siedetemperatur, Viskosität und Löslichkeit sind Eigenschaften eines <b>Stoffes</b>. Erklärt werden sie über die Wechselwirkungen zwischen den <b>Molekülen</b>.</div>
+<h3>Siedetemperatur (${ϑb})</h3>
+<p>Je stärker die zwischenmolekularen Wechselwirkungen, desto höher die Siedetemperatur. Bei den Alkanen steigt ${ϑb} mit der Kettenlänge: Längere Moleküle haben mehr Elektronen und eine größere Kontaktfläche – die LDW werden stärker.</p>
+<table class="hot"><tr><th>Alkan</th><td>Methan</td><td>Ethan</td><td>Propan</td><td>Butan</td><td>Pentan</td><td>Hexan</td><td>Octan</td><td>Decan</td></tr><tr><th>${ϑb} in °C</th><td>−161</td><td>−89</td><td>−42</td><td>−1</td><td>36</td><td>69</td><td>126</td><td>174</td></tr></table>
+<p class="small">Gerundete Literaturwerte.</p>
+<h3>Viskosität</h3>
+<p>Die Zähflüssigkeit eines Stoffes heißt <b>Viskosität</b>. Je stärker die ZMW und je länger die Moleküle, desto schwerer gleiten die Moleküle aneinander vorbei – die Viskosität ist hoch. Lange Alkan-Moleküle (Diesel, Paraffinöl) bilden starke LDW aus und können sich ineinander „verhaken“; Glycerin-Moleküle bilden viele Wasserstoffbrücken aus.</p>
+<h3>Löslichkeit: Ähnliches löst sich in Ähnlichem</h3>
+<p>Zwei Stoffe mischen sich, wenn zwischen ihren Teilchen ähnliche ZMW wirken. Polare Stoffe (Wasserstoffbrücken, Dipol-Dipol-WW) lösen sich in polaren Lösungsmitteln, unpolare Stoffe (nur LDW) in unpolaren.</p>
+<p>Alkohol-Moleküle bestehen aus zwei Teilen: Die <b>Hydroxygruppe (–OH)</b> ist polar und bildet mit Wasser-Molekülen Wasserstoffbrücken – sie ist <b>hydrophil</b>. Der <b>Alkylrest</b> ist unpolar und bildet nur LDW aus – er ist <b>hydrophob</b> bzw. <b>lipophil</b>. Welcher Teil überwiegt, hängt von der Kettenlänge ab: Ethanol mischt sich vollständig mit Wasser, bei Alkoholen mit langer Kette überwiegt der hydrophobe Teil.</p>
+<h3>Lösung zum Einstieg</h3>
+<p><b>Winterdiesel:</b> Diesel enthält längere Alkan-Moleküle als Benzin. Zwischen ihnen wirken stärkere LDW – bei Frost wird Diesel deshalb zähflüssig und trüb.<br><b>Mischen oder nicht?</b> Speiseöl (unpolar) mischt sich nicht mit Wasser (Wasserstoffbrücken), löst sich aber in Benzin (unpolar). Ethanol-Moleküle können über ihre Hydroxygruppe Wasserstoffbrücken zu Wasser-Molekülen bilden.</p>`}};
+function handoutView(n){const s=STEPS[n-1],H=HO[s.id];const logo=(document.querySelector('header img')||{}).src||'';const want=S.ho&&S.ho[s.id];
+ return `<div class="card hotb"><div class="row" style="justify-content:space-between;align-items:center"><a class="btn ghost" href="#${s.id}">← zurück zu Lernschritt ${n}</a><button class="btn lime" id="hopr">Drucken / als PDF speichern</button></div>
+ <label class="hochk"><input type="checkbox" id="howant" ${want?'checked':''}> Ich möchte dieses Handout <b>ausgedruckt</b> von meiner Lehrkraft bekommen.</label><p class="small" id="hofb" style="margin:4px 0 0">${want?'✓ Ihre Lehrkraft sieht Ihren Wunsch in mebis.':'Am Handy: „Drucken“ → „Als PDF speichern“ wählen.'}</p></div>
+ <article class="ho"><div class="hohead">${logo?`<img src="${logo}" alt="Logo FOS BOS Würzburg">`:''}<div><div class="hok">Chemie 11 · SOL Polare Atombindung und zwischenmolekulare Wechselwirkungen</div><div class="hot1">Handout Lernschritt ${n}: ${H.t}</div></div></div>
+ <div class="hogoal"><b>Das können Sie nach diesem Lernabschnitt:</b><ul>${s.goals.filter(g=>!g.startsWith('Nur 11T')||S.zw==='T').map(g=>`<li>${g.replace('Nur 11T: ','')}</li>`).join('')}</ul></div>${H.b()}
+ <div class="hofoot">FOS BOS Würzburg · Monika Oster-Brandt · erstellt mit KI-Unterstützung</div></article>`}
+function initHandout(n){const s=STEPS[n-1];document.body.classList.add('printho');$('#hopr').onclick=()=>{try{window.print()}catch(e){}};
+ $('#howant').onchange=e=>{S.ho=S.ho||{};if(e.target.checked)S.ho[s.id]=1;else delete S.ho[s.id];save();$('#hofb').textContent=e.target.checked?'✓ Ihre Lehrkraft sieht Ihren Wunsch in mebis.':'Kein Ausdruck gewünscht.'}}
+window.taskLabel=function(id){for(const s of STEPS){const L=[...s.tasks.filter(isP),...s.tasks.filter(isW)];const i=L.findIndex(t=>t.id===id);if(i>=0)return `${s.nr}.${i+1}`}return id};
 /* ---------- Router ---------- */
 let curStep=null,t0=Date.now();
 function track(){if(curStep){S.time[curStep]=(S.time[curStep]||0)+Math.min(Date.now()-t0,30*60000);save()}t0=Date.now()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)track();else t0=Date.now()});
 function bindName(){const z=$('#zw');if(z)z.onchange=()=>{S.zw=z.value;save();nav('start');const pa=$('.path');if(pa)route()};['nm','kl'].forEach(id=>{const i=$('#'+id);if(i)i.oninput=()=>{S[id==='nm'?'name':'kl']=i.value;save()}})}
-function route(){track();try{speechSynthesis.cancel()}catch(e){}const h=location.hash.slice(1)||'start';const s=STEPS.find(x=>x.id===h);const app=$('#app');
+function route(){track();document.body.classList.remove('printho');try{speechSynthesis.cancel()}catch(e){}const h=location.hash.slice(1)||'start';const s=STEPS.find(x=>x.id===h);const app=$('#app');
  if(s){curStep=s.id;app.innerHTML=stepView(s);phaseSetup(s);tabs();({s1:initS1,s2:initS2,s3:initS3,s4:initS4,s5:initS5})[s.id]();s.tasks.filter(vis).forEach(renderTask);exitTicket(s);nav(s.id)}
  else if(h==='nachweis'){curStep=null;app.innerHTML=proof();initProof();bindName();nav('nachweis')}
  else if(h==='praes'){curStep=null;app.innerHTML=praes();initPraes();nav('praes')}
+ else if(/^ho[1-5]$/.test(h)){curStep=null;const n=+h[2];app.innerHTML=handoutView(n);initHandout(n);nav('s'+n)}
  else{curStep=null;app.innerHTML=start();bindName();nav('start');
   kit()}
  window.scrollTo(0,0)}
