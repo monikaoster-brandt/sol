@@ -488,10 +488,10 @@ misch:{t:'Mischbarkeit von Flüssigkeiten',ort:'im Fachraum (RG 1 und 2 auch zu 
 };
 const VBX={muenze:['0 0 276 210','286 0 274 210'],misch:['0 0 280 230','300 0 268 230']};
 const skP=id=>`<div style="display:flex;flex-wrap:wrap;gap:8px">${VBX[id].map(v=>`<div style="flex:1 1 260px">${SK[id].replace(/viewBox="[^"]*"/,`viewBox="${v}"`).replace('max-width:560px','max-width:420px')}</div>`).join('')}</div>`;
-const KI_CMID={T:107520789};const KI_ORDER=['1c','1d','2a','2e','2f','3d','3e','3g','4c','4d','4g','5b','5d','5g','5h','5j','5e','5f'];
-const ABG_CMID={T:107561976,S:null};const ABG_URL=()=>window.MEBIS_ZW&&ABG_CMID[window.MEBIS_ZW]?'https://lernplattform.bycs.de/mod/assign/view.php?id='+ABG_CMID[window.MEBIS_ZW]:'';
-const KI_URL=()=>'https://lernplattform.bycs.de/mod/quiz/view.php?id='+KI_CMID[window.MEBIS_ZW];
-const kiQ=t=>(window.MEBIS_ZW&&KI_CMID[window.MEBIS_ZW]&&KI_ORDER.includes(t.id))?String(KI_ORDER.indexOf(t.id)+1):'';
+const KI_CMID={T:107520789,S1:107563515,S4:107563878};const KI_ORDER=['1c','1d','2a','2e','2f','3d','3e','3g','4c','4d','4g','5b','5d','5g','5h','5j','5e','5f'];
+const ABG_CMID={T:107561976,S1:107563518,S4:107563881};const MKURS=()=>window.MEBIS_KURS||window.MEBIS_ZW;const ABG_URL=()=>window.MEBIS_ZW&&ABG_CMID[MKURS()]?'https://lernplattform.bycs.de/mod/assign/view.php?id='+ABG_CMID[MKURS()]:'';
+const KI_URL=()=>'https://lernplattform.bycs.de/mod/quiz/view.php?id='+KI_CMID[MKURS()];
+const kiQ=t=>(window.MEBIS_ZW&&KI_CMID[MKURS()]&&KI_ORDER.includes(t.id))?String(KI_ORDER.indexOf(t.id)+1):'';
 function vsBox(id){const d=VSD[id];const k='V_'+id;
  const ghs=d.ghs.length?`<div class="vs-ghs">${d.ghs.map(([s,l])=>`<span><b>${s}:</b> ${l.map(ghsImg).join('')}</span>`).join('')}</div>`:'';
  const alt=d.alt.replace('@muenzeErg',SK.muenzeErg);
