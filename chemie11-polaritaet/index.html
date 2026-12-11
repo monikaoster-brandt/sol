@@ -178,6 +178,7 @@ h2.grp.w{background:var(--wa)}h2.grp .small{color:#fff;opacity:.9;font-weight:50
 .arow select,.arow input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);font-size:16px}
 .arow.ok select,.arow.ok input{border-color:var(--ok);border-width:2px}.arow.no select,.arow.no input{border-color:var(--bad);border-width:2px}
 .arow .m{grid-column:1/-1;font-size:15px;color:var(--bad)}.arow .m:empty{display:none}
+@media(max-width:520px){.arow{grid-template-columns:1fr}}
 .ntab .arow{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr)}
 @media(max-width:520px){.ntab .arow{grid-template-columns:1fr 1fr}.ntab .arow>b{grid-column:1/-1}}
 .sort{list-style:none;padding:0;margin:0;display:grid;gap:6px}
@@ -802,7 +803,7 @@ const stBadge=s=>{const k=stepStatus(s);return `<span class="nst" title="${STL[k
 function stLine(s){const el=$('#stline');if(!el)return;const k=stepStatus(s);el.className='stline st'+k;el.innerHTML=`<span class="sy" aria-hidden="true">${STY[k]}</span><span><b>Stand: ${STL[k]}.</b> ${STX[k]}</span>`}
 
 function nav(cur){const done=s=>s.tasks.filter(isP).every(t=>S.t[t.id]&&S.t[t.id].done);
-  $('#nav').innerHTML=`<a href="#start" class="${cur==='start'?'on':''}">Start</a>`+STEPS.map(s=>`<a href="#${s.id}" class="${cur===s.id?'on':''}">${s.short} ${stBadge(s)}</a>`).join('')+`<a href="#praes" class="${cur==='praes'?'on':''}">Präsentationen</a><a href="#nachweis" class="${cur==='nachweis'?'on':''}">Lernnachweis</a>`;
+  $('#nav').innerHTML=`<a href="#start" class="${cur==='start'?'on':''}">Start</a>`+STEPS.map(s=>`<a href="#${s.id}" class="${cur===s.id?'on':''}">${s.short} ${stBadge(s)}</a>`).join('')+(window.MEBIS_KURS==='T'?'':`<a href="#praes" class="${cur==='praes'?'on':''}">Präsentationen</a><a href="#nachweis" class="${cur==='nachweis'?'on':''}">Lernnachweis</a>`);
   const P=allTasks().filter(isP),d=P.filter(t=>S.t[t.id]&&S.t[t.id].done).length;$('#pt').textContent=`${d} von ${P.length} Pflichtaufgaben erledigt`;$('#pb').style.width=(100*d/P.length)+'%';
   {const cs=STEPS.find(x=>x.id===cur);if(cs)stLine(cs)}const a=$('#nav a.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 
@@ -966,7 +967,7 @@ function drawTask(t,b,st,reset){
  const G=72,C=5,R=4,W=C*G,H=R*G;const D=t._d||(t._d={atoms:[],bonds:[],tool:t.els[0],sel:null,tries:0});
  const hints={bond:'Tippen Sie nacheinander auf zwei Atome. Verbinden Sie dieselben Atome noch einmal, wird aus der Einfach- eine Doppel-, dann eine Dreifachbindung; beim nächsten Mal verschwindet die Bindung.',lp:'Tippen Sie auf ein Atom, um ein freies Elektronenpaar hinzuzufügen. Nach dem vierten Antippen sind es wieder 0.',del:'Tippen Sie auf ein Atom oder eine Bindung, um es zu löschen.'};
  const hint=()=>hints[D.tool]||`Tippen Sie auf einen freien Punkt, um ein ${D.tool}-Atom zu setzen.`;
- b.innerHTML=`<div class="dt-tools" role="toolbar" aria-label="Werkzeuge">${t.els.map(e=>`<button data-t="${e}" class="el">${e}</button>`).join('')}<button data-t="bond">Bindung</button><button data-t="lp">Freies Elektronenpaar</button><button data-t="del">Löschen</button><button data-t="clr" class="clr">Alles löschen</button></div>
+ b.innerHTML=`<details class="dt-howto small" style="margin:4px 0 8px;background:light-dark(#eef4fb,#1e2a38);border-radius:8px;padding:6px 10px"><summary style="cursor:pointer;font-weight:700">❓ So zeichnen Sie (antippen)</summary><ol style="margin:6px 0 4px;padding-left:20px"><li>Oben ein Werkzeug wählen: <b>C</b> oder <b>H</b> und dann auf einen freien Punkt tippen – dort erscheint das Atom.</li><li><b>Bindung</b> wählen und nacheinander auf <b>zwei Atome</b> tippen – sie werden verbunden. Noch einmal dieselben Atome: Doppel-, dann Dreifachbindung.</li><li><b>Freies Elektronenpaar</b> wählen und auf ein Atom tippen (nur falls nötig).</li><li>Vertippt? <b>↶ Rückgängig</b> oder <b>Löschen</b> und dann auf das Atom bzw. die Bindung tippen.</li><li>Fertig? <b>Prüfen</b> antippen.</li></ol></details><div class="dt-tools" role="toolbar" aria-label="Werkzeuge">${t.els.map(e=>`<button data-t="${e}" class="el">${e}</button>`).join('')}<button data-t="bond">Bindung</button><button data-t="lp">Freies Elektronenpaar</button><button data-t="del">Löschen</button><button data-t="clr" class="clr">Alles löschen</button></div>
  <p class="small dt-hint"></p><div class="dt-wrap"><svg class="dt" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zeichenfläche für die Strukturformel"></svg></div>
  <div class="row"><button class="btn ck">Prüfen</button>${st.done?reset:''}</div>${fbBox()}<div class="dt-sol"></div>`;
  const svg=$('svg.dt',b),fb=$('.fb',b);
@@ -1627,7 +1628,7 @@ function route(){track();document.body.classList.remove('printho');try{speechSyn
  else if(h==='praes'){curStep=null;app.innerHTML=praes();initPraes();nav('praes')}
  else if(/^ho[1-5]$/.test(h)){curStep=null;const n=+h[2];app.innerHTML=handoutView(n);initHandout(n);nav('s'+n)}
  else{curStep=null;app.innerHTML=start();bindName();nav('start');
-  kit()}
+  kit();const vd=$('#vwd');if(vd)vd.addEventListener('toggle',()=>{if(vd.open)kit()})}
  window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 }
