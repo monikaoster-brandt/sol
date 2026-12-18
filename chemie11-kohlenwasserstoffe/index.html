@@ -2070,5 +2070,36 @@ function route(){track();document.body.classList.remove('printho');try{speechSyn
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<script>
+/* Formelhilfe für Textfelder: Zahlen direkt nach einem Buchstaben werden tiefgestellt (H2O → H₂O),
+   dazu eine kleine Zeichenleiste unter dem aktiven Textfeld. Monika Oster-Brandt / FOS BOS Würzburg */
+(function(){
+ var SUB="₀₁₂₃₄₅₆₇₈₉",LS="formelhilfe-auto";
+ function auto(){try{return localStorage.getItem(LS)!=="0"}catch(e){return true}}
+ function isSub(c){return SUB.indexOf(c)>=0}
+ function conv(v){var o="",prev="";for(var i=0;i<v.length;i++){var c=v[i];
+   if(c>="0"&&c<="9"&&prev&&(/[A-Za-z)\]]/.test(prev)||isSub(prev))){c=SUB[+c]}
+   o+=c;prev=c}return o}
+ document.addEventListener("input",function(e){var t=e.target;if(!t||t.tagName!=="TEXTAREA"||t.readOnly||!auto())return;
+  var v=t.value,n=conv(v);if(n!==v){var a=t.selectionStart,b=t.selectionEnd;t.value=n;try{t.setSelectionRange(a,b)}catch(x){}}},true);
+ var bar=null,cur=null;
+ var KEYS=["₂","₃","₄","₅","₆","₁","₇","₈","₉","₀","⁺","⁻","²⁺","→","⇌","δ⁺","δ⁻","–"];
+ function ins(s){if(!cur)return;var a=cur.selectionStart,b=cur.selectionEnd,v=cur.value;cur.value=v.slice(0,a)+s+v.slice(b);try{cur.setSelectionRange(a+s.length,a+s.length)}catch(x){}
+  cur.dispatchEvent(new Event("input",{bubbles:true}));cur.focus()}
+ function mk(){bar=document.createElement("div");bar.id="formelhilfe";bar.setAttribute("aria-label","Zeichen für chemische Formeln");
+  bar.style.cssText="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 8px;padding:6px;border:1px solid #c9d6de;border-radius:10px;background:#f3f7fa;font:14px/1.2 system-ui,sans-serif";
+  KEYS.forEach(function(k){var x=document.createElement("button");x.type="button";x.textContent=k;x.title="„"+k+"“ einfügen";
+   x.style.cssText="min-width:34px;min-height:34px;padding:2px 6px;border:1px solid #b5c6d1;border-radius:7px;background:#fff;color:#123;font:600 20px system-ui,sans-serif;cursor:pointer";
+   x.addEventListener("mousedown",function(e){e.preventDefault()});x.addEventListener("touchstart",function(e){e.preventDefault();ins(k)},{passive:false});x.addEventListener("click",function(){ins(k)});bar.appendChild(x)});
+  var l=document.createElement("label");l.style.cssText="display:flex;align-items:center;gap:5px;margin-left:6px;font-size:12px;color:#456";
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=auto();cb.addEventListener("change",function(){try{localStorage.setItem(LS,cb.checked?"1":"0")}catch(e){}});
+  cb.addEventListener("mousedown",function(e){e.preventDefault()});
+  l.appendChild(cb);l.appendChild(document.createTextNode("H2O → H₂O automatisch"));bar.appendChild(l);
+  bar.addEventListener("mousedown",function(e){if(e.target.tagName!=="INPUT")e.preventDefault()})}
+ document.addEventListener("focusin",function(e){var t=e.target;if(!t||t.tagName!=="TEXTAREA"||t.readOnly)return;cur=t;if(!bar)mk();
+  if(t.nextSibling!==bar)t.parentNode.insertBefore(bar,t.nextSibling);bar.style.display="flex"});
+ document.addEventListener("focusout",function(e){setTimeout(function(){var a=document.activeElement;if(bar&&a!==cur&&!(bar.contains(a))){bar.style.display="none"}},150)});
+})();
+</script>
 </body>
 </html>
